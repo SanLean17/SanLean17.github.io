@@ -9,17 +9,18 @@ export function mergeCodes(previous,previousReview,posts,now=new Date().toISOStr
   stats[result.classification.toLowerCase()]++;stats.candidates+=result.candidates.length;
   if(result.classification==='REJECTED')continue;
   const old=codes.get(result.code);
-  if(old?.status==='expired'&&Date.parse(post.publishedAt)>Date.parse(old.expiresAt||old.expiryUpperBound||old.publishedAt)&&!(old.sources||[]).some(s=>s.rawPostUri===post.uri)){
+  if(result.expired&&!old)continue; // Never import expired historical announcements.
+  if(!result.expired&&old?.status==='expired'&&Date.parse(post.publishedAt)>Date.parse(old.expiresAt||old.expiryUpperBound||old.publishedAt)&&!(old.sources||[]).some(s=>s.rawPostUri===post.uri)){
    stats.confirmed--;stats.review++;result={...result,classification:'REVIEW',reason:'Reaparición de código finalizado: confirmar renovación antes de reactivar'};
   }
-  if(result.classification==='CONFIRMED'&&old?.expiresAt&&result.expiresAt&&old.expiresAt!==result.expiresAt){stats.confirmed--;stats.review++;result={...result,classification:'REVIEW',reason:'Fecha contradictoria con el catálogo; confirmar antes de cambiar'};}
+  if(result.classification==='CONFIRMED'&&old?.expiresAt&&(result.expiryPolicy==='never'||result.expiresAt&&old.expiresAt!==result.expiresAt)){stats.confirmed--;stats.review++;result={...result,classification:'REVIEW',reason:'Fecha contradictoria con el catálogo; confirmar antes de cambiar'};}
   if(result.classification==='REVIEW'){
    const record={candidates:result.candidates,confidence:'REVIEW',reason:result.reason,sourceUrl:post.sourceUrl,sourceAccount:post.sourceAccount,rawPostUri:post.uri,publishedAt:post.publishedAt,text:post.text};
    const oldReview=reviews.get(post.sourceUrl);reviews.set(post.sourceUrl,{...record,detectedAt:oldReview?.detectedAt||now});continue;
   }
   reviews.delete(post.sourceUrl);
   stats.imagesFound+=(post.images||[]).length;
-  const evidence={images:post.images||[],source:post.source,sourceType:'official_direct',sourceUrl:post.sourceUrl,sourceAccount:post.sourceAccount,sourceDid:post.sourceDid,sourcePostId:post.id,rawPostUri:post.uri,publishedAt:post.publishedAt,text:post.text};
+  const evidence={images:post.images||[],source:post.source,sourceType:'official_direct',sourceUrl:post.sourceUrl,sourceAccount:post.sourceAccount,sourceDid:post.sourceDid,sourcePostId:post.id,rawPostUri:post.uri,publishedAt:post.publishedAt,text:post.text,...(post.ocrEvidence?.some(e=>e.candidates.length)?{imageOcrEvidence:post.ocrEvidence.filter(e=>e.candidates.length)}:{})};
   const sources=[...(old?.sources||[])];const index=sources.findIndex(s=>s.rawPostUri===post.uri);
   if(index>=0)sources[index]=evidence;else sources.push(evidence);
   sources.sort((a,b)=>(a.publishedAt||a.revisionAt||'').localeCompare(b.publishedAt||b.revisionAt||'')||(a.rawPostUri||a.sourceUrl).localeCompare(b.rawPostUri||b.sourceUrl));
@@ -31,6 +32,8 @@ export function mergeCodes(previous,previousReview,posts,now=new Date().toISOStr
   if(illustrated){entry.imageUrl=illustrated.images[0].url;entry.imageAlt=`Gráfica oficial del código ${entry.code}`;entry.imageSourceUrl=illustrated.sourceUrl;}
   const oldComparable=old&&{...old,lastVerifiedAt:null};
   entry.lastVerifiedAt=old&&JSON.stringify({...entry,lastVerifiedAt:null})===JSON.stringify(oldComparable)?old.lastVerifiedAt:now;
+  if(result.expiryPolicy==='never'){entry.expiryPolicy='never';entry.permanenceEvidence={sourceUrl:post.sourceUrl,text:post.text};}
+  if(result.expired){entry.status='expired';entry.statusEvidence={type:'official_expiry_announcement',sourceUrl:post.sourceUrl,publishedAt:post.publishedAt,text:post.text};}
   entry.status=statusAt(entry,now);codes.set(entry.code,entry);
  }
  for(const entry of codes.values())entry.status=statusAt(entry,now);

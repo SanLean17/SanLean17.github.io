@@ -11,16 +11,16 @@ const failed=minutes=>({status:'completed',conclusion:'failure',created_at:at(mi
 
 test('La agenda solicita una primera revisión cuando no hay éxitos',()=>{
  assert.equal(evaluateAgenda([],now).dispatch,true);
- assert.equal(evaluateAgenda([failed(8)],now).dispatch,true);
+ assert.equal(evaluateAgenda([failed(8)],now).dispatch,false);
 });
 test('Una revisión reciente evita consultas duplicadas',()=>{
- assert.equal(evaluateAgenda([],now,{lastCompleteSuccessAt:at(20)}).dispatch,false);
- assert.equal(evaluateAgenda([],now,{lastCompleteSuccessAt:at(59)}).dispatch,false);
- assert.equal(evaluateAgenda([],now,{lastCompleteSuccessAt:at(60)}).dispatch,true);
- assert.equal(evaluateAgenda([success(5)],now,{}).dispatch,true,'Workflow verde sin diagnóstico no acredita análisis');
+ assert.equal(evaluateAgenda([],now,{functionalVersion:2,lastCompleteSuccessAt:at(20)}).dispatch,false);
+ assert.equal(evaluateAgenda([],now,{functionalVersion:2,lastCompleteSuccessAt:at(59)}).dispatch,false);
+ assert.equal(evaluateAgenda([],now,{functionalVersion:2,lastCompleteSuccessAt:at(60)}).dispatch,true);
+ assert.equal(evaluateAgenda([success(35)],now,{}).dispatch,true,'Workflow verde sin diagnóstico no acredita análisis');
  assert.equal(evaluateAgenda([],now,{lastAttemptAt:at(5)}).dispatch,false);
- assert.equal(shouldScan({lastCompleteSuccessAt:at(10)},now),false);
- assert.equal(shouldScan({lastCompleteSuccessAt:at(10)},now,'push'),true);
+ assert.equal(shouldScan({functionalVersion:2,lastCompleteSuccessAt:at(10)},now),false);
+ assert.equal(shouldScan({functionalVersion:2,lastCompleteSuccessAt:at(10)},now,'push'),true);
  assert.equal(shouldScan({},now),true);
 });
 test('No duplica un escaneo que ya está en cola o ejecutándose',()=>{
@@ -30,7 +30,7 @@ test('No duplica un escaneo que ya está en cola o ejecutándose',()=>{
  assert.equal(evaluateAgenda([success(180),{status:'in_progress',created_at:at(90)}],now).dispatch,false);
 });
 test('No cuenta fallos recientes como revisión exitosa',()=>{
- assert.equal(evaluateAgenda([success(90),failed(5)],now).dispatch,true);
+ assert.equal(evaluateAgenda([success(90),failed(5)],now).dispatch,false);
 });
 test('Rechaza respuestas de GitHub incompletas',()=>{
  assert.throws(()=>evaluateAgenda(null,now),/Respuesta inválida/);

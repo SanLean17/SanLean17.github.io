@@ -44,3 +44,10 @@ export function mergeWiki(codes,entries,now){
  }
  return [...map.values()].map(c=>{applyCalendarExpiry(c);c.status=statusAt(c,now);return c;}).sort((a,b)=>(b.publishedAt||b.detectedAt||'').localeCompare(a.publishedAt||a.detectedAt||'')||a.code.localeCompare(b.code));
 }
+
+export function reviewUnknownAvailability(c,now){
+ if(c.status!=='active'||c.expiryPolicy==='never'||c.expiresAt||c.expiryUpperBound||c.confidence!=='CONFIRMED')return c;
+ const announced=Date.parse(c.publishedAt||wikiRelease((c.sources||[]).find(s=>wikiRelease(s.evidence))?.evidence)||c.releasedAt||c.detectedAt);
+ if(Number.isFinite(announced)&&Date.parse(now)-announced>=30*86400000)return {...c,status:'review',confidence:'REVIEW',reviewReason:'Sin plazo ni evidencia reciente de disponibilidad después de 30 días; revisar sin afirmar caducidad'};
+ return c;
+}

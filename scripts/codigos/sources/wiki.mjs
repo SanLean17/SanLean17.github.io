@@ -29,19 +29,19 @@ export async function collect({mode='daily',state={},knownCodes=[],candidates=[]
  const watched=[...new Set([...PAGES,...Object.keys(state.pages||{})])].slice(0,25);
  const meta=await query({prop:'revisions',rvprop:'ids|timestamp',titles:watched.join('|')},fetcher);
  if(meta.pages?.length!==watched.length||meta.pages.some(p=>p.missing||!p.revisions?.[0]))throw Error('Wiki: faltan páginas o revisiones esperadas');
- const changed=meta.pages.filter(p=>mode==='daily'||state.version!==6||state.pages?.[p.title]?.revisionId!==p.revisions[0].revid);
+ const changed=meta.pages.filter(p=>mode!=='fast'||state.version!==6||!Array.isArray(state.pages?.[p.title]?.entries)||state.pages?.[p.title]?.revisionId!==p.revisions[0].revid);
  let pages={...(state.pages||{})};
- if(changed.length){const full=await query({prop:'revisions',rvprop:'ids|timestamp|content',rvslots:'main',titles:changed.map(p=>p.title).join('|')},fetcher);for(const page of full.pages){const entries=parsePage(page);pages[page.title]={revisionId:page.revisions[0].revid,entries};}}
+ if(changed.length){const full=await query({prop:'revisions',rvprop:'ids|timestamp|content',rvslots:'main',titles:changed.map(p=>p.title).join('|')},fetcher);if(!Array.isArray(full?.pages)||changed.some(p=>!full.pages.some(f=>f.title===p.title&&!f.missing&&f.revisions?.[0]?.revid===p.revisions[0].revid)))throw Error('Wiki: contenido/revisiones incompletos o cambiaron durante consulta');for(const page of full.pages){const entries=parsePage(page);pages[page.title]={revisionId:page.revisions[0].revid,entries};}}
  let entries=Object.values(pages).flatMap(p=>p.entries);
  let candidateSearch={...(state.candidateSearch||{})};
  if(mode!=='fast')for(const code of candidates.slice(0,20)){
-  const found=await query({list:'search',srsearch:`"${code}"`,srlimit:'3'},fetcher);candidateSearch[code]=(found.search||[]).map(p=>p.title);
+  const found=await query({list:'search',srsearch:`"${code}"`,srlimit:'3'},fetcher);if(!Array.isArray(found?.search))throw Error('Wiki: búsqueda incompleta');candidateSearch[code]=found.search.map(p=>p.title);
   const titles=candidateSearch[code].filter(t=>!PAGES.includes(t));
-  if(titles.length){const extra=await query({prop:'revisions',rvprop:'ids|timestamp|content',rvslots:'main',titles:titles.join('|')},fetcher);for(const p of extra.pages||[])if(!p.missing){const parsed=parsePage(p).filter(e=>e.code===code);if(parsed.length){pages[p.title]={revisionId:p.revisions[0].revid,entries:parsed};for(const e of parsed)if(!entries.some(x=>x.code===e.code&&x.sourceUrl===e.sourceUrl&&x.reward===e.reward))entries.push(e);}}}
+  if(titles.length){const extra=await query({prop:'revisions',rvprop:'ids|timestamp|content',rvslots:'main',titles:titles.join('|')},fetcher);if(!Array.isArray(extra?.pages)||titles.some(t=>!extra.pages.some(p=>p.title===t&&!p.missing)))throw Error('Wiki: faltan resultados de candidatos');for(const p of extra.pages)if(!p.missing){const parsed=parsePage(p).filter(e=>e.code===code);if(parsed.length){pages[p.title]={revisionId:p.revisions[0].revid,entries:parsed};for(const e of parsed)if(!entries.some(x=>x.code===e.code&&x.sourceUrl===e.sourceUrl&&x.reward===e.reward))entries.push(e);}}}
  }
 
  const files=[...new Set(entries.map(e=>e.imageFile).filter(Boolean))];let images={...(state.images||{})};const missing=files.filter(f=>mode!=='fast'||!Object.hasOwn(images,f));
  for(let i=0;i<missing.length;i+=50){const result=await query({prop:'imageinfo',iiprop:'url',titles:missing.slice(i,i+50).join('|')},fetcher);for(const p of result.pages||[])images[p.title]=p.imageinfo?.[0]?.url||null;for(const n of result.normalized||[])images[n.from]=images[n.to]||null;}
  entries=entries.map(e=>({...e,imageUrl:images[e.imageFile]||null}));
- return {entries,fetched:meta.pages.length+changed.length,state:{version:6,pages,images,candidateSearch}};
+ return {entries,complete:true,metrics:{pagesChecked:meta.pages.length,pagesRefreshed:changed.length},fetched:meta.pages.length+changed.length,state:{version:6,pages,images,candidateSearch}};
 }

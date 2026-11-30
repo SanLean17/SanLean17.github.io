@@ -3,6 +3,16 @@ on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modo de revisión controlada'
+        type: choice
+        options: [auto, fast, full, daily]
+        default: auto
+      force:
+        description: 'Forzar revisión controlada omitiendo cooldown'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -32,6 +42,8 @@ jobs:
       checks: write
     env:
       CODE_STATE_PATH: /tmp/codigos-runtime/state.json
+      CODE_MODE: ${{ inputs.mode || 'auto' }}
+      CODE_FORCE_SCAN: ${{ inputs.force || 'false' }}
     steps:
       - uses: actions/checkout@v4
       - name: Refresh main after waiting for concurrency
@@ -48,19 +60,22 @@ jobs:
         if: steps.due.outputs.scan == 'true'
         with:
           path: /tmp/codigos-runtime
-          key: codigos-v2-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: codigos-v2-
-      - name: Prepare optional local OCR for verified official images
+          key: codigos-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: codigos-v3-
+      - name: Prepare local OCR and record availability
         if: steps.due.outputs.scan == 'true'
         shell: bash
         run: |
           if ! command -v tesseract >/dev/null 2>&1; then
             timeout 90s sudo apt-get update -qq &&
               timeout 90s sudo apt-get install -y --no-install-recommends tesseract-ocr ||
-              echo 'OCR opcional no disponible; el análisis textual continúa.'
+              echo 'OCR no disponible; la revisión se marcará degradada.'
           fi
           if command -v tesseract >/dev/null 2>&1; then
             tesseract --version 2>&1 | head -n 1
+            echo 'CODE_OCR_AVAILABLE=true' >> "$GITHUB_ENV"
+          else
+            echo 'CODE_OCR_AVAILABLE=false' >> "$GITHUB_ENV"
           fi
       - name: Query independent public sources
         id: scan
@@ -85,7 +100,10 @@ jobs:
             # nuestra base sin perder el commit de catálogo recién generado.
             git pull --rebase origin main
             if git push origin HEAD:main; then
-              echo 'Catálogo de códigos publicado.'
+              remote_head=$(git ls-remote origin refs/heads/main | cut -f1)
+              git fetch origin main
+              git merge-base --is-ancestor HEAD origin/main
+              echo "Publicación verificada en main: $remote_head"
               exit 0
             fi
             sleep $((attempt * 2))
@@ -93,14 +111,23 @@ jobs:
           echo 'No se pudo publicar el catálogo tras tres intentos.' >&2
           exit 1
       - name: Save cursors and health without a repository commit
-        if: always() && steps.scan.outcome == 'success'
+        if: steps.scan.outcome == 'success' && steps.publication.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: /tmp/codigos-runtime
-          key: codigos-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          key: codigos-v3-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Publish public debug diagnostic
         if: always() && steps.scan.outcome == 'success'
         env:
           PUBLICATION_OUTCOME: ${{ steps.publication.outcome }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/codigos/publish-health.mjs
+      - name: Preserve functional audit evidence
+        if: always() && steps.scan.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: codigos-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/codigos-runtime/health.json
+            data/codigos-review.json
+          retention-days: 14

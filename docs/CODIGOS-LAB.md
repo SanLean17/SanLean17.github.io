@@ -1,5 +1,11 @@
 # CÓDIGOS — funcionamiento auditado el 7 de noviembre de 2026
 
+**Actualización vigente: 30/11/2026.** La cobertura visual, caché, estados de
+salud y cooldown descritos en [CODIGOS-AUDIT-2026-11-30.md](CODIGOS-AUDIT-2026-11-30.md)
+sustituyen las reglas anteriores de OCR opcional, ocho imágenes/dos por post y
+éxito basado solo en fuentes. Las secciones de abajo conservan el historial de
+decisiones; NightLight, precedencia oficial e histórico no cambian.
+
 Alcance: sección pública https://sanlean.com.ar/codigos/ y sus automatizaciones.
 No se modifican USUARIO, otras páginas, CSS, tarjetas, imágenes ni navegación.
 

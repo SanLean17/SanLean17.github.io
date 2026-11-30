@@ -44,7 +44,7 @@ test('No executable path downloads NightLight; public page does not consume old 
  assert.equal(JSON.parse(read('data/codigos-nightlight-state.json')).activatedAt,null);
 });
 test('Partial source failure does not report complete success or advance full-scan cadence',async()=>{
- const previous={lastCompleteSuccessAt:'2026-11-06T00:00:00Z'};
+ const previous={functionalVersion:2,lastCompleteSuccessAt:'2026-11-06T00:00:00Z'};
  const r=await runCycle({catalog:{codes:[]},review:{items:[]},state:previous,now:'2026-11-07T00:00:00Z',sources:[{id:'wiki',collect:async()=>({entries:[],fetched:5})},{id:'bluesky',collect:async()=>{throw Error('test outage');}}]});
  assert.equal(r.state.lastCompleteSuccessAt,previous.lastCompleteSuccessAt);
  assert.equal(r.state.lastSuccessAt,'2026-11-07T00:00:00Z');assert.equal(r.state.lastDailyAt,undefined);
