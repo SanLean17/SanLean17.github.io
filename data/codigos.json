@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T18:55:57.698Z",
+  "updatedAt": "2026-11-30T23:59:33.616Z",
   "stats": {
-    "postsAnalyzed": 598,
+    "postsAnalyzed": 599,
     "candidates": 22,
     "confirmed": 18,
     "review": 3,
-    "rejected": 577,
+    "rejected": 578,
     "imagesFound": 18
   },
   "codes": [
@@ -46,6 +46,17 @@
               "processedAt": "2026-11-30T18:55:57.698Z"
             }
           ]
+        },
+        {
+          "source": "wiki",
+          "sourceType": "official_wiki",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
+          "revisionId": 195954,
+          "revisionAt": "2026-11-30T19:05:41Z",
+          "reward": "Bunny Ride Charm",
+          "expiryDate": "2027-01-01",
+          "imageUrl": "https://deadbydaylight.wiki.gg/images/WAF_005.png?c1f6e0",
+          "evidence": "Redeemable via code \"HARTSHORNE\" between 30 November 2026 - 1 January 2027."
         }
       ],
       "source": "bluesky",
@@ -78,6 +89,13 @@
           "reward": "Bunny Ride Charm",
           "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n3kcrpck7o2a",
           "sourceType": "official_direct"
+        },
+        {
+          "url": "https://deadbydaylight.wiki.gg/images/WAF_005.png?c1f6e0",
+          "alt": "Bunny Ride Charm",
+          "reward": "Bunny Ride Charm",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
+          "sourceType": "official_wiki"
         }
       ]
     },
@@ -158,8 +176,8 @@
           "source": "wiki",
           "sourceType": "official_wiki",
           "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
-          "revisionId": 194020,
-          "revisionAt": "2026-11-06T16:34:31Z",
+          "revisionId": 195954,
+          "revisionAt": "2026-11-30T19:05:41Z",
           "reward": "Spiked Bat Charm",
           "expiryDate": "2026-12-06",
           "imageUrl": "https://deadbydaylight.wiki.gg/images/OML_001.png?25ad8e",
