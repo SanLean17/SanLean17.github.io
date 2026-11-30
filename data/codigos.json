@@ -1,15 +1,86 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-26T02:56:21.946Z",
+  "updatedAt": "2026-11-30T18:55:57.698Z",
   "stats": {
-    "postsAnalyzed": 1,
-    "candidates": 0,
-    "confirmed": 0,
-    "review": 0,
-    "rejected": 1,
-    "imagesFound": 0
+    "postsAnalyzed": 598,
+    "candidates": 22,
+    "confirmed": 18,
+    "review": 3,
+    "rejected": 577,
+    "imagesFound": 18
   },
   "codes": [
+    {
+      "code": "HARTSHORNE",
+      "reward": "Bunny Ride Charm",
+      "publishedAt": "2026-11-30T18:00:27.831Z",
+      "status": "active",
+      "official": true,
+      "confidence": "CONFIRMED",
+      "detectedAt": "2026-11-30T18:55:57.698Z",
+      "sources": [
+        {
+          "images": [
+            {
+              "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreig3il5wxvqcvh72igak2dxfn4rz5dqqgc7ldjdbhlmcc2fci3xnmi",
+              "alt": "A promotional banner showcasing Bunny Ride Charm, text on the bottom reads 'USE CODE HARTSHORNE'"
+            }
+          ],
+          "source": "bluesky",
+          "sourceType": "official_direct",
+          "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n3kcrpck7o2a",
+          "sourceAccount": "deadbydaylight.com",
+          "sourceDid": "did:plc:rrbpnmgc4i2nn6naohkdsbhj",
+          "sourcePostId": "3n3kcrpck7o2a",
+          "rawPostUri": "at://did:plc:rrbpnmgc4i2nn6naohkdsbhj/app.bsky.feed.post/3n3kcrpck7o2a",
+          "publishedAt": "2026-11-30T18:00:27.831Z",
+          "text": "Time for a ride through the horrors of the Hartshorne Mall. 🛍️\nEnter the code HARTSHORNE in the in-game Store before January 1st to unlock the Bunny Ride Charm. ",
+          "imageOcrEvidence": [
+            {
+              "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreig3il5wxvqcvh72igak2dxfn4rz5dqqgc7ldjdbhlmcc2fci3xnmi",
+              "text": "+H DEAD BY DAYLIGHT Ne. i —— BUNNY | LUE . ae al anal Bb ar USE CODE HARTSHORNE\n+H. DEAD BY DAYLIGHT | yA om. -- BUNNY RIDE - os CHARM eee — USE CODE HARTSHORNE",
+              "candidates": [
+                "HARTSHORNE"
+              ],
+              "reliableCandidates": [],
+              "processedAt": "2026-11-30T18:55:57.698Z"
+            }
+          ]
+        }
+      ],
+      "source": "bluesky",
+      "sourceType": "official_direct",
+      "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n3kcrpck7o2a",
+      "sourceAccount": "deadbydaylight.com",
+      "sourcePostId": "3n3kcrpck7o2a",
+      "rawPostUri": "at://did:plc:rrbpnmgc4i2nn6naohkdsbhj/app.bsky.feed.post/3n3kcrpck7o2a",
+      "expiresAt": "2027-01-01T00:00:00.000Z",
+      "expiryText": "before January 1st",
+      "expiryPrecision": "day",
+      "expiryUpperBound": "2027-01-02T12:00:00.000Z",
+      "expiryYearInferred": true,
+      "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreig3il5wxvqcvh72igak2dxfn4rz5dqqgc7ldjdbhlmcc2fci3xnmi",
+      "imageAlt": "Gráfica oficial del código HARTSHORNE",
+      "imageSourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n3kcrpck7o2a",
+      "lastVerifiedAt": "2026-11-30T18:55:57.698Z",
+      "expiryDate": "2027-01-01",
+      "expiryPolicy": "before-calendar-date-UTC",
+      "releasedAt": "2026-11-30T18:00:27.831Z",
+      "releaseEvidence": {
+        "type": "official_direct",
+        "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n3kcrpck7o2a",
+        "estimated": false
+      },
+      "images": [
+        {
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreig3il5wxvqcvh72igak2dxfn4rz5dqqgc7ldjdbhlmcc2fci3xnmi",
+          "alt": "A promotional banner showcasing Bunny Ride Charm, text on the bottom reads 'USE CODE HARTSHORNE'",
+          "reward": "Bunny Ride Charm",
+          "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n3kcrpck7o2a",
+          "sourceType": "official_direct"
+        }
+      ]
+    },
     {
       "code": "MISSBEHAVIOURWEPLAY2026",
       "publishedAt": null,
