@@ -17,8 +17,8 @@ export function evaluateAgenda(runs,now=Date.now(),health={}){
  if(attempt>=0&&attempt<cooldownMinutes*MINUTE)return {dispatch:false,reason:'Reintento en espera',lastSuccess,cooldownMinutes};
  return {dispatch:true,reason:'Falta revisión funcional completa',lastSuccess,cooldownMinutes};
 }
-export function shouldScan(health,now=Date.now(),event='schedule'){
- if(event==='push'||process.env.CODE_FORCE_SCAN==='true')return true;
+export function shouldScan(health,now=Date.now(),event='schedule',force=false){
+ if(event==='push'||force===true)return true;
  const age=health?.functionalVersion===HEALTH_VERSION?now-Date.parse(health.lastCompleteSuccessAt):NaN;
  if(Number.isFinite(age)&&age>=0&&age<50*MINUTE)return false;
  const attempt=now-Date.parse(health?.lastAttemptAt);

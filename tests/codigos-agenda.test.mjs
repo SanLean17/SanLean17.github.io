@@ -21,6 +21,8 @@ test('Una revisión reciente evita consultas duplicadas',()=>{
  assert.equal(evaluateAgenda([],now,{lastAttemptAt:at(5)}).dispatch,false);
  assert.equal(shouldScan({functionalVersion:2,lastCompleteSuccessAt:at(10)},now),false);
  assert.equal(shouldScan({functionalVersion:2,lastCompleteSuccessAt:at(10)},now,'push'),true);
+ assert.equal(shouldScan({functionalVersion:2,lastCompleteSuccessAt:at(10)},now,'workflow_dispatch',true),true);
+ assert.equal(shouldScan({functionalVersion:2,lastCompleteSuccessAt:at(10)},now,'workflow_dispatch',false),false);
  assert.equal(shouldScan({},now),true);
 });
 test('No duplica un escaneo que ya está en cola o ejecutándose',()=>{
