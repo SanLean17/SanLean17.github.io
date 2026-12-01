@@ -140,4 +140,99 @@ agenda/cooldown, respuestas Wiki incompletas y publicación fallida.
 Referencias de implementación: API oficial Bluesky y formato TSV documentado en
 https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html#tsv-output
 
-La ejecución real y sus métricas se registrarán al completar la publicación.
+## Evidencia de producción y correcciones de la validación
+
+Los horarios siguientes están en Argentina (UTC−3), 30/11/2026.
+
+| Ejecución | Modo | Hora | Descubiertas | Elegibles | OCR nuevos correctos | Caché verificada | Pendientes | Errores OCR | Resultado funcional |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [46489618073](https://github.com/SanLean17/SanLean17.github.io/actions/runs/46489618073) | DAILY, migración | 15:55 | 575 | 44 | 16 | 0 | 28 | 0 | DEGRADED |
+| [46541358380](https://github.com/SanLean17/SanLean17.github.io/actions/runs/46541358380) | DAILY, recuperación | 20:59 | 576 | 45 | 16 | 16 | 13 | 0 | DEGRADED |
+| [46541623005](https://github.com/SanLean17/SanLean17.github.io/actions/runs/46541623005) | FULL controlado | 21:01 | 218 | 45 | 13 | 32 | 0 | 0 | SUCCESS |
+| [46542068635](https://github.com/SanLean17/SanLean17.github.io/actions/runs/46542068635) | DAILY completo | 21:04 | 576 | 45 | 0 | 45 | 0 | 0 | SUCCESS |
+| [46542303884](https://github.com/SanLean17/SanLean17.github.io/actions/runs/46542303884) | FAST controlado | 21:06 | 45 | 45 | 0 | 45 | 0 | 0 | SUCCESS |
+
+Descubiertas cuenta imágenes del conjunto inspeccionado, incluso fuera de los
+30 días visuales; FULL y DAILY tienen distintas ventanas de texto. Una nueva
+publicación agregó una imagen entre la primera y la segunda ejecución. En total
+se procesaron 45 imágenes distintas (16 + 16 + 13). DAILY posterior no repitió
+OCR: las 45 tenían prueba de procesamiento. Esto demuestra un cero justificado,
+a diferencia de una imagen ignorada o una caché antigua sin evidencia.
+
+Los dos DEGRADED publicaron `Codigos-health: neutral`, título `CÓDIGOS: DEGRADED`;
+no adelantaron la marca global completa. FULL sí la adelantó a
+`2026-12-01T00:01:21.412Z`. DAILY completo actualizó también lastDailyAt a
+`2026-12-01T00:04:33.386Z`. No basta con mirar el success técnico del job.
+
+### Prueba real HARTSHORNE
+
+- Ingreso automático en el primer DAILY, sin edición manual del catálogo.
+- Imagen de la publicación oficial `3n3kcrpck7o2a` realmente descargada y pasada
+  por Tesseract. Ambas segmentaciones leyeron `USE CODE HARTSHORNE`.
+- Confianza de la palabra HARTSHORNE: 91.199081 y 92.133247. El criterio completo
+  de contexto OCR fue conservador: `reliableCandidates: []`. Se detectó el
+  candidato visual, pero la confirmación automática se respaldó en el texto y
+  alt oficiales, que también contienen el código. Esta publicación no demuestra
+  por sí sola la confirmación de un código exclusivamente visual; ese caso se
+  verifica con fixtures de dos lecturas fiables y con lecturas dudosas a REVIEW.
+- Decisión registrada: CONFIRMED; `catalogPresent: true`, `catalogStatus: active`.
+- Recompensa: Bunny Ride Charm. `expiresAt: 2027-01-01T00:00:00.000Z`, política
+  existente de inicio UTC para “before January 1st”, sin atribuir una hora exacta
+  a Behaviour. La Wiki, revisión 195954 de 19:05 UTC, corroboró después el rango
+  30 November 2026 – 1 January 2027 y aportó la segunda imagen de la galería.
+- El catálogo pasó de 29 a 30 códigos. Ninguna entrada anterior desapareció ni
+  cambió de estado. Cero códigos archivados reactivados. Los 44 códigos del
+  catálogo comunitario histórico conservan su tratamiento previo.
+- No se realizó un canje dentro del juego; se acredita el anuncio oficial y su
+  procesamiento automático, no la respuesta de los servidores de canje.
+
+### Dos problemas encontrados al validar de extremo a extremo
+
+1. El primer dispatch forzado, [46541102847](https://github.com/SanLean17/SanLean17.github.io/actions/runs/46541102847),
+   falló antes de consultar fuentes: `CODE_FORCE_SCAN=true` afectaba dos pruebas
+   de agenda. `shouldScan` ahora recibe la opción explícitamente; solo `due.mjs`
+   lee la variable. Suite completa: 107/107 incluso con el entorno forzado.
+   Corrección publicada: `599bc48e5f6b38e3e5acb29177e0f6cfd8a3143a`.
+2. El navegador mostró “1 de enero de 2026” aunque el catálogo ya guardaba 2027:
+   `expiryLabel` reconstruía el año desde la publicación. Ahora prioriza la fecha
+   conciliada; regresión estable y versión de recurso actualizada. Corrección:
+   `fdfb63f7390622dc5e885e444f867b760aca3932`. No se rediseñó la tarjeta.
+
+Suite relevante de Actions: 94/94; suite local completa: 107/107. Incluye los
+modos FAST/FULL/DAILY con fixtures y las 24 situaciones pedidas. Pruebas de
+navegador de publicación a 1440/390 px y galerías a 1440/900/390/320 px, incluidas
+imágenes fallidas, pasaron. `git diff --check` correcto. Los archivos publicados
+se comprobaron por SHA de blob y por igualdad del árbol con la copia validada.
+
+## Índice de los 30 puntos solicitados
+
+1. Causa raíz: diagnóstico inicial y cronología exacta; no atribuir al run previo una publicación futura.
+2. OCR cero: salto por texto/alt suficiente, ventanas y caché antigua; faltaban motivos e inventario.
+3. Archivos: workflow principal; scripts `agenda`, `due`, `catalog`, `detector`, `engine`, `image-ocr`, `image-inspection` (nuevo), `health` (nuevo), `publish-health`, `reconcile`, `update`, fuentes Bluesky/Wiki; `codigos.js`, `index.html`, `presentation.mjs`; tests de agenda, multisource, safety, dbd-codes y pipeline (nuevo); esta auditoría y CODIGOS-LAB. Los tres JSON de catálogo/review/health fueron generados por Actions.
+4. Arquitectura: recolección oficial, inspección incremental de imágenes, clasificación, conciliación, cobertura funcional y publicación verificada.
+5. FAST: novedades y pendientes con ventana visual independiente; máximo 8 OCR nuevos.
+6. DAILY: un año textual, publicaciones activas revalidadas, Wiki y hasta 16 OCR nuevos.
+7. FULL: 150 días textuales, recuperación visual de 30 días y pendientes anteriores; hasta 16 OCR nuevos.
+8. OCR real: dos pasadas Tesseract TSV, candidato/contexto/confianza; prueba HARTSHORNE arriba.
+9. Evitar repetición: URL/CID, versión, fecha y resultado exitoso comprobable.
+10. Recuperación: backlog persistente, caché antigua invalidada, negativos revisados a siete días y agenda con espera.
+11. SUCCESS: cobertura completa de fuentes e imágenes, conciliación y publicación verificadas.
+12. DEGRADED: fuente parcial, OCR/error/presupuesto pendiente, cursor o respuesta incompletos.
+13. FAILURE: ninguna fuente utilizable o fallo crítico de procesamiento/persistencia/publicación.
+14. Health: functionalVersion 2, resultado, timestamps, cobertura, contadores, motivos y evidencia acotada.
+15. Agenda: usa éxito funcional; concurrencia y espera progresiva de 30/60/180 minutos.
+16. Nuevos: identidad y evidencia oficiales; suficientes a CONFIRMED, dudosos a REVIEW.
+17. Vencidos: fecha local incluso sin red; anuncio explícito oficial sobre un código conocido.
+18. Sin vencimiento: no implica permanente; a REVIEW tras 30 días sin evidencia de vigencia/permanencia.
+19. Reactivación: archivo y retenciones de revisión protegidos; la Wiki no levanta esas retenciones.
+20. MISSBEHAVIOURWEPLAY2026: REVIEW, sin fecha inventada, no visible como activo; no se afirma que esté vencido.
+21. NightLight: enabled/canConfirm/canPublish=false, sin recolector ni solicitudes nuevas.
+22. Tests: 94 relevantes y 107 totales correctos, más comprobaciones de navegador.
+23. FAST: fixtures correctos y run real 46542303884 completo; 38 publicaciones inspeccionadas, 45 imágenes en caché acreditada, Wiki revisada sin descargar contenido sin cambios.
+24. DAILY: migración incompleta reconocida y posterior revisión completa real, tabla de ejecuciones.
+25. FULL: recuperación real de 13 pendientes, 32 imágenes en caché y cero errores.
+26. Código nuevo: HARTSHORNE automático, OCR real y confirmación textual oficial, sin inserción manual.
+27. Métricas reales: tabla superior, con descubiertas y elegibles separadas.
+28. Actions final: Update DBD codes 46542303884 SUCCESS técnico y funcional; datos en `787bf6a4e0b2da32673736593780572bf50c06ed`; Pages 46542355308 SUCCESS. Verificación de la web publicada a 1440/390 px: fecha 2027 correcta, imagen cargada, DIABLO archivado, WEPLAY ausente y debug SUCCESS.
+29. Salud: una ejecución técnica verde no acredita cobertura; neutral DEGRADED demostrado en producción.
+30. Commits: implementación principal `3b5c4a75ebf7cafb98b3ee80e9364d8a91a2bd64`, ajustes `599bc48`/`fdfb63f`; el SHA de cierre documental se entrega con el informe.
