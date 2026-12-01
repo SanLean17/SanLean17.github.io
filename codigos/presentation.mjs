@@ -1,5 +1,7 @@
 // Presentation only: never alters expiration or detector confidence.
 export function expiryLabel(c){
+ // Use the reconciled calendar date, including a verified/inferred year rollover.
+ if(c.expiryPrecision==='day'&&/^\d{4}-\d{2}-\d{2}$/.test(c.expiryDate||'')&&Number.isFinite(Date.parse(c.expiryDate)))return new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(c.expiryDate+'T00:00:00Z'));
  if((!c.expiryPolicy||c.expiryPolicy==='dated')&&c.expiresAt&&Number.isFinite(Date.parse(c.expiresAt)))return new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(c.expiresAt));
  if(!c.expiryText||!['day','month'].includes(c.expiryPrecision))return null;
  const months=['january','february','march','april','may','june','july','august','september','october','november','december'];

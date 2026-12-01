@@ -83,6 +83,7 @@ test('network adapter checks identity and pagination before returning anything',
 import {expiryLabel,officialImage} from '../codigos/presentation.mjs';
 test('Spanish dates preserve month precision and omit unknown deadlines',()=>{
  assert.equal(expiryLabel({expiryText:'before November 25',expiryPrecision:'day',publishedAt:'2026-10-24'}),'25 de noviembre de 2026');
+ assert.equal(expiryLabel({expiryText:'before January 1st',expiryPrecision:'day',publishedAt:'2026-11-30',expiryDate:'2027-01-01',expiresAt:'2027-01-01T00:00:00Z',expiryPolicy:'before-calendar-date-UTC'}),'1 de enero de 2027');
  assert.equal(expiryLabel({expiryText:'until October 2027',expiryPrecision:'month',publishedAt:'2026-09-21'}),'octubre de 2027');
  assert.equal(expiryLabel({expiresAt:'2026-10-10T15:00:00Z'}),'10 de octubre de 2026');
  assert.equal(expiryLabel({expiresAt:null}),null);

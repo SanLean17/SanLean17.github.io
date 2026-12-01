@@ -2,7 +2,7 @@ import {createGallery} from './gallery.mjs';
 import {enrichCode,compareCodes,reconcileCodeStatuses} from './model.mjs?v=20261125-availability-review';
 import {setupLightbox} from './lightbox.mjs';
 import {setupArchive} from './archive.mjs';
-import {expiryLabel} from './presentation.mjs';
+import {expiryLabel} from './presentation.mjs?v=20261130-calendar-label';
 const $=id=>document.getElementById(id);
 const raw='https://raw.githubusercontent.com/SanLean17/SanLean17.github.io/';
 let revision=null;
