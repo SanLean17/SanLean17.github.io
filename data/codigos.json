@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T23:59:33.616Z",
+  "updatedAt": "2026-12-07T00:06:19.891Z",
   "stats": {
-    "postsAnalyzed": 599,
-    "candidates": 22,
-    "confirmed": 18,
-    "review": 3,
-    "rejected": 578,
-    "imagesFound": 18
+    "postsAnalyzed": 42,
+    "candidates": 1,
+    "confirmed": 1,
+    "review": 0,
+    "rejected": 41,
+    "imagesFound": 1
   },
   "codes": [
     {
@@ -168,7 +168,7 @@
       "code": "NOTTODAY",
       "publishedAt": null,
       "detectedAt": "2026-11-06T16:35:18.384Z",
-      "status": "active",
+      "status": "expired",
       "official": true,
       "confidence": "CONFIRMED",
       "sources": [
