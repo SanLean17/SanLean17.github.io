@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "runId": "47992731217",
-  "event": "schedule",
+  "runId": "48011922636",
+  "event": "workflow_dispatch",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-08T05:15:23.613Z",
-      "lastSuccessAt": "2026-12-08T05:15:23.613Z",
+      "lastAttemptAt": "2026-12-08T07:35:36.315Z",
+      "lastSuccessAt": "2026-12-08T07:35:36.315Z",
       "lastCompleteSuccessAt": "2026-12-07T15:51:28.442Z",
       "lastError": null,
       "usable": true,
       "complete": false,
       "reasons": [
-        "24 imágenes sin procesamiento completo",
+        "8 imágenes sin procesamiento completo",
         "Cobertura OCR pendiente"
       ],
       "itemsFetched": 400,
@@ -22,17 +22,17 @@
       "imagesEligible": 61,
       "imagesScanned": 16,
       "imagesProcessed": 16,
-      "imagesCached": 21,
+      "imagesCached": 37,
       "imagesOCRSuccess": 16,
       "imagesOCRNoCode": 16,
       "imageScanErrors": 0,
       "imageCodesFound": 0,
-      "imagesPending": 24,
+      "imagesPending": 8,
       "imagesSkipped": 215,
       "imageSkipReasons": {
-        "verified_cache": 21,
+        "verified_cache": 37,
         "outside_recovery_window": 170,
-        "budget_deferred": 24
+        "budget_deferred": 8
       },
       "cacheRecovery": false,
       "imageScanned": 16,
@@ -75,9 +75,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-08T05:15:23.613Z",
-      "lastSuccessAt": "2026-12-08T05:15:23.613Z",
-      "lastCompleteSuccessAt": "2026-12-08T05:15:23.613Z",
+      "lastAttemptAt": "2026-12-08T07:35:36.315Z",
+      "lastSuccessAt": "2026-12-08T07:35:36.315Z",
+      "lastCompleteSuccessAt": "2026-12-08T07:35:36.315Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -93,7 +93,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-08T05:15:23.613Z",
+  "lastAttemptAt": "2026-12-08T07:35:36.315Z",
   "functionalResult": "DEGRADED",
   "sourcesComplete": 1,
   "expirationsApplied": 0,
@@ -102,11 +102,11 @@
   "lastCatalogChange": "2026-12-07T00:06:19.891Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-08T05:15:23.613Z",
+  "lastSuccessAt": "2026-12-08T07:35:36.315Z",
   "lastCompleteSuccessAt": "2026-12-07T15:51:28.442Z",
   "lastDailyAt": "2026-12-07T15:51:28.442Z",
   "lastFullAt": "2026-12-07T15:51:28.442Z",
   "lastScheduledAt": "2026-12-08T05:15:23.613Z",
-  "consecutiveIncomplete": 2,
+  "consecutiveIncomplete": 3,
   "functionalVersion": 2
 }
