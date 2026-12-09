@@ -110,8 +110,40 @@ test('agenda retries incomplete work with cooldown and exponential backoff; tech
  assert.equal(evaluateAgenda([{status:'in_progress'}],t,previous).dispatch,false);
  assert.equal(publicationConclusion({functionalResult:'SUCCESS',functionalVersion:2},'failure'),'failure');
 });
-test('Wiki missing content response cannot be reported as complete',async()=>{
- let n=0;await assert.rejects(wikiCollect({mode:'full',fetcher:async()=>({ok:true,json:async()=>({query:++n===1?{pages:PAGES.map(title=>({title,revisions:[{revid:1}]}))}:{pages:[]}})})}),/incomplet/);
+const wikiRestTitle=url=>decodeURIComponent(url.pathname.split('/')[4]).replaceAll('_',' ');
+const wikiRestBody=(title,source='')=>({title,latest:{id:1,timestamp:now},content_model:'wikitext',source});
+const wikiResponse=(body,status=200,headers={})=>({ok:status===200,status,headers:new Headers(headers),json:async()=>body});
+const wikiTestRow=(name,code)=>['|-','| [[File:Test.png|230px]]','! '+name,'| Redeemable via code "'+code+'" between 8-31 December 2026.'].join('\n');
+test('Wiki missing REST content response cannot be reported as complete',async()=>{
+ await assert.rejects(wikiCollect({mode:'full',fetcher:async(url)=>wikiResponse({title:wikiRestTitle(url),latest:{id:1,timestamp:now}})}),/incomplet/);
+});
+test('Wiki retries one transient REST failure, publishes confirmed dates even without images',async()=>{
+ let templateRequests=0, actionRequests=0;
+ const waits=[];
+ const result=await wikiCollect({mode:'full',sleep:async(ms)=>waits.push(ms),fetcher:async(url)=>{
+  if(url.pathname==='/api.php'){actionRequests++;return wikiResponse(null,403);}
+  const title=wikiRestTitle(url);
+  if(title===PAGES[1]&&++templateRequests===1)return wikiResponse(null,502);
+  return wikiResponse(wikiRestBody(title,title===PAGES[1]?wikiTestRow('Winter Reward','RESTWINTERTEST'):''));
+ }});
+ assert.equal(templateRequests,2);assert.equal(actionRequests,1);assert.deepEqual(waits,[1000]);
+ assert.equal(result.complete,true);assert.equal(result.metrics.imageLookupError,'Wiki HTTP 403');
+ assert.ok(result.entries.some(e=>e.code==='RESTWINTERTEST'&&e.expiryDate==='2026-12-31'&&e.imageUrl===null));
+});
+test('Wiki honors Retry-After on throttling and does not retry access denials',async()=>{
+ let requests=0;const waits=[];
+ await assert.rejects(wikiCollect({mode:'full',sleep:async(ms)=>waits.push(ms),fetcher:async()=>++requests===1?wikiResponse(null,429,{'Retry-After':'5'}):wikiResponse(null,403)}),/HTTP 403/);
+ assert.equal(requests,2);assert.deepEqual(waits,[5000]);
+});
+test('Wiki keeps multiple candidates on the same supplemental REST page',async()=>{
+ const title='Other Banners';let extraRequests=0;
+ const results=await wikiCollect({mode:'full',candidates:['FIRSTTEST','SECONDTEST'],fetcher:async(url)=>{
+  if(url.pathname==='/api.php')return wikiResponse({query:url.searchParams.has('list')?{search:[{title}]}:{pages:[]}});
+  const name=wikiRestTitle(url);
+  if(name===title){extraRequests++;return wikiResponse(wikiRestBody(name,[wikiTestRow('First','FIRSTTEST'),wikiTestRow('Second','SECONDTEST'),wikiTestRow('Unrequested','UNREQUESTED')].join('\n')));}
+  return wikiResponse(wikiRestBody(name));
+ }});
+ assert.equal(extraRequests,1);assert.deepEqual(results.entries.map(e=>e.code),['FIRSTTEST','SECONDTEST']);
 });
 test('image downloader rejects foreign URLs, redirects and large responses',async()=>{
  assert.equal(officialImageUrl('https://cdn.bsky.app.evil.test/a'),false);await assert.rejects(readImageText(imageUrl('a'),{fetcher:async()=>({ok:true,headers:new Headers({'content-type':'text/html'})})}),/Formato/);

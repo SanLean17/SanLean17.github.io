@@ -24,24 +24,85 @@ export function parsePage(page){
  }
  return entries;
 }
-async function query(params,fetcher){const u=new URL(ENDPOINT);u.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',...params});const r=await fetcher(u,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'SanLean-Codes/2.0 (https://sanlean.com.ar/codigos/)'}});if(!r.ok)throw Error(`Wiki HTTP ${r.status}`);const d=await r.json();if(d.error)throw Error(d.error.info);return d.query;}
-export async function collect({mode='daily',state={},knownCodes=[],candidates=[],fetcher=fetch}={}){
+// wiki.gg documents REST and Action API access for transparent, rate-limited
+// clients: https://support.wiki.gg/wiki/Automation_policy
+export const REST_ENDPOINT='https://deadbydaylight.wiki.gg/rest.php/v1/page/';
+export const USER_AGENT='SanLean-Codes/2.1 (+https://sanlean.com.ar/codigos/)';
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const retryable=new Set([429,502,503,504]);
+async function request(url,fetcher,sleep){
+ for(let attempt=0;attempt<2;attempt++){
+  let r;
+  try{r=await fetcher(url,{signal:AbortSignal.timeout(12000),headers:{'User-Agent':USER_AGENT,Accept:'application/json'}});}
+  catch(error){if(attempt===0){await sleep(1000);continue;}throw error;}
+  if(r.ok)return r.json();
+  const error=Object.assign(Error(`Wiki HTTP ${r.status}`),{status:r.status});
+  if(attempt!==0||!retryable.has(r.status))throw error;
+  const header=r.headers?.get('Retry-After');
+  const wait=header?(Number.isFinite(Number(header))?Number(header)*1000:Math.max(0,Date.parse(header)-Date.now())):(r.status===429?5000:1000);
+  if(!Number.isFinite(wait)||wait>10000)throw error;
+  await sleep(Math.max(1000,wait));
+ }
+}
+async function action(params,fetcher,sleep){
+ const url=new URL(ENDPOINT);
+ url.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',...params});
+ const result=await request(url,fetcher,sleep);
+ if(result.error||!result.query)throw Error(result.error?.info||'Wiki: respuesta Action API incompleta');
+ return result.query;
+}
+async function restPage(title,metadataOnly,fetcher,sleep){
+ const key=encodeURIComponent(title.replaceAll(' ','_'));
+ const result=await request(new URL(REST_ENDPOINT+key+(metadataOnly?'/bare':'')),fetcher,sleep);
+ if(result.title!==title||!Number.isSafeInteger(result.latest?.id)||!Number.isFinite(Date.parse(result.latest?.timestamp))||(!metadataOnly&&(result.content_model!=='wikitext'||typeof result.source!=='string')))throw Error(`Wiki: página REST incompleta: ${title}`);
+ return {title,revisions:[{revid:result.latest.id,timestamp:result.latest.timestamp,slots:{main:{content:result.source}}}]};
+}
+export async function collect({mode='daily',state={},candidates=[],fetcher=fetch,sleep=delay}={}){
  const watched=[...new Set([...PAGES,...Object.keys(state.pages||{})])].slice(0,25);
- const meta=await query({prop:'revisions',rvprop:'ids|timestamp',titles:watched.join('|')},fetcher);
- if(meta.pages?.length!==watched.length||meta.pages.some(p=>p.missing||!p.revisions?.[0]))throw Error('Wiki: faltan páginas o revisiones esperadas');
- const changed=meta.pages.filter(p=>mode!=='fast'||state.version!==6||!Array.isArray(state.pages?.[p.title]?.entries)||state.pages?.[p.title]?.revisionId!==p.revisions[0].revid);
- let pages={...(state.pages||{})};
- if(changed.length){const full=await query({prop:'revisions',rvprop:'ids|timestamp|content',rvslots:'main',titles:changed.map(p=>p.title).join('|')},fetcher);if(!Array.isArray(full?.pages)||changed.some(p=>!full.pages.some(f=>f.title===p.title&&!f.missing&&f.revisions?.[0]?.revid===p.revisions[0].revid)))throw Error('Wiki: contenido/revisiones incompletos o cambiaron durante consulta');for(const page of full.pages){const entries=parsePage(page);pages[page.title]={revisionId:page.revisions[0].revid,entries};}}
- let entries=Object.values(pages).flatMap(p=>p.entries);
- let candidateSearch={...(state.candidateSearch||{})};
- if(mode!=='fast')for(const code of candidates.slice(0,20)){
-  const found=await query({list:'search',srsearch:`"${code}"`,srlimit:'3'},fetcher);if(!Array.isArray(found?.search))throw Error('Wiki: búsqueda incompleta');candidateSearch[code]=found.search.map(p=>p.title);
-  const titles=candidateSearch[code].filter(t=>!PAGES.includes(t));
-  if(titles.length){const extra=await query({prop:'revisions',rvprop:'ids|timestamp|content',rvslots:'main',titles:titles.join('|')},fetcher);if(!Array.isArray(extra?.pages)||titles.some(t=>!extra.pages.some(p=>p.title===t&&!p.missing)))throw Error('Wiki: faltan resultados de candidatos');for(const p of extra.pages)if(!p.missing){const parsed=parsePage(p).filter(e=>e.code===code);if(parsed.length){pages[p.title]={revisionId:p.revisions[0].revid,entries:parsed};for(const e of parsed)if(!entries.some(x=>x.code===e.code&&x.sourceUrl===e.sourceUrl&&x.reward===e.reward))entries.push(e);}}}
+ const pages={...(state.pages||{})};
+ let pagesRefreshed=0, fetched=0;
+ for(const title of watched){
+  const cached=pages[title], canReuse=mode==='fast'&&state.version===6&&Array.isArray(cached?.entries);
+  let page=await restPage(title,canReuse,fetcher,sleep);fetched++;
+  if(canReuse&&cached.revisionId===page.revisions[0].revid)continue;
+  if(canReuse){page=await restPage(title,false,fetcher,sleep);fetched++;}
+  pages[title]={revisionId:page.revisions[0].revid,entries:parsePage(page)};
+  pagesRefreshed++;
  }
 
- const files=[...new Set(entries.map(e=>e.imageFile).filter(Boolean))];let images={...(state.images||{})};const missing=files.filter(f=>mode!=='fast'||!Object.hasOwn(images,f));
- for(let i=0;i<missing.length;i+=50){const result=await query({prop:'imageinfo',iiprop:'url',titles:missing.slice(i,i+50).join('|')},fetcher);for(const p of result.pages||[])images[p.title]=p.imageinfo?.[0]?.url||null;for(const n of result.normalized||[])images[n.from]=images[n.to]||null;}
+ const candidateSearch={...(state.candidateSearch||{})};
+ const candidateCodes=new Set(candidates.slice(0,20));
+ const extraRead=new Set(watched);
+ let candidateLookupError=null, imageLookupError=null, actionDenied=false;
+ if(mode!=='fast')for(const code of candidateCodes){
+  try{
+   const found=await action({list:'search',srsearch:`"${code}"`,srlimit:'3'},fetcher,sleep);
+   if(!Array.isArray(found.search))throw Error('Wiki: búsqueda incompleta');
+   for(const {title} of found.search){
+    if(typeof title!=='string'||extraRead.has(title))continue;
+    extraRead.add(title);
+    const page=await restPage(title,false,fetcher,sleep);fetched++;
+    const parsed=parsePage(page).filter(e=>candidateCodes.has(e.code));
+    if(parsed.length)pages[title]={revisionId:page.revisions[0].revid,entries:parsed};
+   }
+   candidateSearch[code]=found.search.map(p=>p.title);
+  }catch(error){candidateLookupError=String(error?.message||error);actionDenied=[403,429].includes(error?.status);break;}
+ }
+
+ let entries=Object.values(pages).flatMap(p=>p.entries);
+ const images={...(state.images||{})};
+ const files=[...new Set(entries.map(e=>e.imageFile).filter(Boolean))];
+ const missing=files.filter(f=>mode!=='fast'||!Object.hasOwn(images,f));
+ if(!actionDenied)for(let i=0;i<missing.length;i+=50){
+  try{
+   const result=await action({prop:'imageinfo',iiprop:'url',titles:missing.slice(i,i+50).join('|')},fetcher,sleep);
+   if(!Array.isArray(result.pages))throw Error('Wiki: respuesta de imágenes incompleta');
+   for(const p of result.pages)images[p.title]=p.imageinfo?.[0]?.url||null;
+   for(const n of result.normalized||[])images[n.from]=images[n.to]||null;
+  }catch(error){imageLookupError=String(error?.message||error);break;}
+ }
  entries=entries.map(e=>({...e,imageUrl:images[e.imageFile]||null}));
- return {entries,complete:true,metrics:{pagesChecked:meta.pages.length,pagesRefreshed:changed.length},fetched:meta.pages.length+changed.length,state:{version:6,pages,images,candidateSearch}};
+ // Optional image lookup must not hide a code confirmed by the templates.
+ const reasons=candidateLookupError?['Búsqueda de candidatos incompleta: '+candidateLookupError]:[];
+ return {entries,complete:!candidateLookupError,reasons,metrics:{pagesChecked:watched.length,pagesRefreshed,wikiPageTransport:'rest',candidateLookupError,imageLookupError},fetched,state:{version:6,pages,images,candidateSearch}};
 }
