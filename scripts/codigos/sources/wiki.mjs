@@ -71,15 +71,18 @@ export async function collect({mode='daily',state={},candidates=[],fetcher=fetch
  }
 
  const candidateSearch={...(state.candidateSearch||{})};
+ const candidateCodes=new Set(candidates.slice(0,20));
+ const extraRead=new Set(watched);
  let candidateLookupError=null, imageLookupError=null, actionDenied=false;
- if(mode!=='fast')for(const code of candidates.slice(0,20)){
+ if(mode!=='fast')for(const code of candidateCodes){
   try{
    const found=await action({list:'search',srsearch:`"${code}"`,srlimit:'3'},fetcher,sleep);
    if(!Array.isArray(found.search))throw Error('Wiki: búsqueda incompleta');
    for(const {title} of found.search){
-    if(watched.includes(title)||typeof title!=='string')continue;
+    if(typeof title!=='string'||extraRead.has(title))continue;
+    extraRead.add(title);
     const page=await restPage(title,false,fetcher,sleep);fetched++;
-    const parsed=parsePage(page).filter(e=>e.code===code);
+    const parsed=parsePage(page).filter(e=>candidateCodes.has(e.code));
     if(parsed.length)pages[title]={revisionId:page.revisions[0].revid,entries:parsed};
    }
    candidateSearch[code]=found.search.map(p=>p.title);
