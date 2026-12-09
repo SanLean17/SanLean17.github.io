@@ -1,15 +1,65 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T00:06:19.891Z",
+  "updatedAt": "2026-12-09T04:59:02.965Z",
   "stats": {
-    "postsAnalyzed": 42,
-    "candidates": 1,
-    "confirmed": 1,
-    "review": 0,
-    "rejected": 41,
-    "imagesFound": 1
+    "postsAnalyzed": 219,
+    "candidates": 14,
+    "confirmed": 11,
+    "review": 2,
+    "rejected": 206,
+    "imagesFound": 11
   },
   "codes": [
+    {
+      "code": "SANTACLOWNBNR",
+      "publishedAt": null,
+      "detectedAt": "2026-12-09T04:59:02.965Z",
+      "status": "active",
+      "official": true,
+      "confidence": "CONFIRMED",
+      "sources": [
+        {
+          "source": "wiki",
+          "sourceType": "official_wiki",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Banners",
+          "revisionId": 196244,
+          "revisionAt": "2026-12-09T00:53:29Z",
+          "reward": "Santa's Best Effort Banner",
+          "expiryDate": "2026-12-31",
+          "imageUrl": "https://deadbydaylight.wiki.gg/images/T_UI_WAF_BNR_07_icon.png?172c0e",
+          "evidence": "Redeemable via code \"SANTACLOWNBNR\" between 8-31 December 2026."
+        }
+      ],
+      "reward": "Santa's Best Effort Banner",
+      "source": "wiki",
+      "sourceType": "official_wiki",
+      "sourceAccount": "deadbydaylight.wiki.gg",
+      "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Banners",
+      "expiryDate": "2026-12-31",
+      "expiryText": "until December 31, 2026",
+      "expiryPrecision": "day",
+      "expiresAt": "2026-12-31T23:59:59.999Z",
+      "expiryPolicy": "calendar-day-end-UTC",
+      "imageUrl": "https://deadbydaylight.wiki.gg/images/T_UI_WAF_BNR_07_icon.png?172c0e",
+      "imageAlt": "Recompensa de SANTACLOWNBNR en la Wiki oficial de DBD",
+      "imageSourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Banners",
+      "imageSourceType": "official_wiki",
+      "releasedAt": "2026-12-08T00:00:00.000Z",
+      "releaseEvidence": {
+        "type": "wiki_explicit",
+        "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Banners",
+        "estimated": false
+      },
+      "images": [
+        {
+          "url": "https://deadbydaylight.wiki.gg/images/T_UI_WAF_BNR_07_icon.png?172c0e",
+          "alt": "Santa's Best Effort Banner",
+          "reward": "Santa's Best Effort Banner",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Banners",
+          "sourceType": "official_wiki"
+        }
+      ]
+    },
     {
       "code": "HARTSHORNE",
       "reward": "Bunny Ride Charm",
