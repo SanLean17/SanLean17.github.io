@@ -1,15 +1,122 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T04:59:02.965Z",
+  "updatedAt": "2026-12-12T00:29:16.349Z",
   "stats": {
-    "postsAnalyzed": 219,
-    "candidates": 14,
-    "confirmed": 11,
-    "review": 2,
-    "rejected": 206,
-    "imagesFound": 11
+    "postsAnalyzed": 584,
+    "candidates": 23,
+    "confirmed": 19,
+    "review": 3,
+    "rejected": 562,
+    "imagesFound": 19
   },
   "codes": [
+    {
+      "code": "SCOOBY",
+      "reward": "Dos amuletos",
+      "publishedAt": "2026-12-11T18:00:28.944Z",
+      "status": "active",
+      "official": true,
+      "confidence": "CONFIRMED",
+      "detectedAt": "2026-12-12T00:29:16.349Z",
+      "sources": [
+        {
+          "images": [
+            {
+              "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreigyl4pil7amvo5ngkqatiga5wp3hfn7pc62zbymhsvqa4kcfpmz4i",
+              "alt": "A banner showcasing Scooby Snack Charm and Scooby's Collar Tag Charm on purple background. Text reads 'Use Code: SCOOBY'"
+            }
+          ],
+          "source": "bluesky",
+          "sourceType": "official_direct",
+          "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4fxvugmwu2p",
+          "sourceAccount": "deadbydaylight.com",
+          "sourceDid": "did:plc:rrbpnmgc4i2nn6naohkdsbhj",
+          "sourcePostId": "3n4fxvugmwu2p",
+          "rawPostUri": "at://did:plc:rrbpnmgc4i2nn6naohkdsbhj/app.bsky.feed.post/3n4fxvugmwu2p",
+          "publishedAt": "2026-12-11T18:00:28.944Z",
+          "text": "Got room for a Scooby Snack? 🦴\nEnter the code SCOOBY in the in-game Store before January 11th to celebrate the launch of the Scooby-Doo! Collection with these two Charms. ",
+          "imageOcrEvidence": [
+            {
+              "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreigyl4pil7amvo5ngkqatiga5wp3hfn7pc62zbymhsvqa4kcfpmz4i",
+              "text": "DEAD BY: * DAYLIGHT = ye a = COLLECTION y Be so me 8 is Se es so ue Si —- ( e me . » “i M1 a - ae es cook a ce HORE — os i ole 'S SNA CKS AG MV CHAR Be < USE CODE SCOOBY SCOOBY-DOO and all related characters and elements © & ™ Hanna-Barbera (s26) All rights reserved. DEAD BY DAYLIGHT © 2015-2026 and BEHAVIOUR, DEAD BY DAYLIGHT and other related trademarks and logos belong to Behaviour Interactive Inc. All rights reserved.\nDAYLIGHT HY ee Ceneeeemaey a. ee i See ee. oe COLLECTION ‘ rr— 4 2 ULUe 8 oF 2 So oe ee i a — ~~ »p >= |, CY D - 4 _ - ft ff 4 ee ’ oO 2 2 Oe x ne Se | bee ae < - $cooBY ~— ~=—.. ~~ SteoBY's SNACKS 7 ——......... COLLAR TAG SCOOBY-DOO and all related characters and elements © & ™ Hanna-Barbera (s26) All rights reserved. DEAD BY DAYLIGHT © 2015-2026 and BEHAVIOUR, DEAD BY DAYLIGHT and other related trademarks and logos belong to Behaviour Interactive Inc. All rights reserved.",
+              "candidates": [
+                "SCOOBY"
+              ],
+              "reliableCandidates": [],
+              "processedAt": "2026-12-12T00:29:16.349Z"
+            }
+          ]
+        },
+        {
+          "source": "wiki",
+          "sourceType": "official_wiki",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
+          "revisionId": 196370,
+          "revisionAt": "2026-12-11T22:04:26Z",
+          "reward": "Scooby's Collar Tag Charm",
+          "expiryDate": "2027-01-11",
+          "imageUrl": "https://deadbydaylight.wiki.gg/images/WAF_006.png?d1de97",
+          "evidence": "Redeemable via code \"SCOOBY\" between 11 December 2026 - 11 January 2027."
+        },
+        {
+          "source": "wiki",
+          "sourceType": "official_wiki",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
+          "revisionId": 196370,
+          "revisionAt": "2026-12-11T22:04:26Z",
+          "reward": "Scooby Snacks Charm",
+          "expiryDate": "2027-01-11",
+          "imageUrl": "https://deadbydaylight.wiki.gg/images/WAF_007.png?2cdff8",
+          "evidence": "Redeemable via code \"SCOOBY\" between 11 December 2026 - 11 January 2027."
+        }
+      ],
+      "source": "bluesky",
+      "sourceType": "official_direct",
+      "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4fxvugmwu2p",
+      "sourceAccount": "deadbydaylight.com",
+      "sourcePostId": "3n4fxvugmwu2p",
+      "rawPostUri": "at://did:plc:rrbpnmgc4i2nn6naohkdsbhj/app.bsky.feed.post/3n4fxvugmwu2p",
+      "expiresAt": "2027-01-11T00:00:00.000Z",
+      "expiryText": "before January 11th",
+      "expiryPrecision": "day",
+      "expiryUpperBound": "2027-01-12T12:00:00.000Z",
+      "expiryYearInferred": true,
+      "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreigyl4pil7amvo5ngkqatiga5wp3hfn7pc62zbymhsvqa4kcfpmz4i",
+      "imageAlt": "Gráfica oficial del código SCOOBY",
+      "imageSourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4fxvugmwu2p",
+      "lastVerifiedAt": "2026-12-12T00:29:16.349Z",
+      "expiryDate": "2027-01-11",
+      "expiryPolicy": "before-calendar-date-UTC",
+      "releasedAt": "2026-12-11T18:00:28.944Z",
+      "releaseEvidence": {
+        "type": "official_direct",
+        "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4fxvugmwu2p",
+        "estimated": false
+      },
+      "images": [
+        {
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreigyl4pil7amvo5ngkqatiga5wp3hfn7pc62zbymhsvqa4kcfpmz4i",
+          "alt": "A banner showcasing Scooby Snack Charm and Scooby's Collar Tag Charm on purple background. Text reads 'Use Code: SCOOBY'",
+          "reward": "Dos amuletos",
+          "sourceUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4fxvugmwu2p",
+          "sourceType": "official_direct"
+        },
+        {
+          "url": "https://deadbydaylight.wiki.gg/images/WAF_006.png?d1de97",
+          "alt": "Scooby's Collar Tag Charm",
+          "reward": "Scooby's Collar Tag Charm",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
+          "sourceType": "official_wiki"
+        },
+        {
+          "url": "https://deadbydaylight.wiki.gg/images/WAF_007.png?2cdff8",
+          "alt": "Scooby Snacks Charm",
+          "reward": "Scooby Snacks Charm",
+          "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
+          "sourceType": "official_wiki"
+        }
+      ]
+    },
     {
       "code": "SANTACLOWNBNR",
       "publishedAt": null,
@@ -101,8 +208,8 @@
           "source": "wiki",
           "sourceType": "official_wiki",
           "sourceUrl": "https://deadbydaylight.wiki.gg/wiki/Template%3AGeneral_Event_Charms",
-          "revisionId": 195954,
-          "revisionAt": "2026-11-30T19:05:41Z",
+          "revisionId": 196370,
+          "revisionAt": "2026-12-11T22:04:26Z",
           "reward": "Bunny Ride Charm",
           "expiryDate": "2027-01-01",
           "imageUrl": "https://deadbydaylight.wiki.gg/images/WAF_005.png?c1f6e0",

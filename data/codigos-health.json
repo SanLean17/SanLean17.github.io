@@ -1,38 +1,73 @@
 {
   "schemaVersion": 1,
-  "runId": "48842256251",
-  "event": "workflow_dispatch",
+  "runId": "48906055555",
+  "event": "push",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-11T17:59:23.564Z",
-      "lastSuccessAt": "2026-12-11T17:59:23.564Z",
-      "lastCompleteSuccessAt": "2026-12-11T17:59:23.564Z",
+      "lastAttemptAt": "2026-12-12T00:29:16.349Z",
+      "lastSuccessAt": "2026-12-12T00:29:16.349Z",
+      "lastCompleteSuccessAt": "2026-12-12T00:29:16.349Z",
       "lastError": null,
       "usable": true,
       "complete": true,
       "reasons": [],
-      "itemsFetched": 200,
-      "candidatesFound": 1,
-      "postsInspected": 49,
-      "postsNew": 0,
-      "imagesDiscovered": 64,
-      "imagesEligible": 64,
-      "imagesScanned": 0,
-      "imagesProcessed": 0,
-      "imagesCached": 64,
-      "imagesOCRSuccess": 0,
-      "imagesOCRNoCode": 0,
+      "itemsFetched": 702,
+      "candidatesFound": 23,
+      "postsInspected": 584,
+      "postsNew": 1,
+      "imagesDiscovered": 576,
+      "imagesEligible": 65,
+      "imagesScanned": 5,
+      "imagesProcessed": 5,
+      "imagesCached": 60,
+      "imagesOCRSuccess": 5,
+      "imagesOCRNoCode": 4,
       "imageScanErrors": 0,
-      "imageCodesFound": 0,
+      "imageCodesFound": 1,
       "imagesPending": 0,
-      "imagesSkipped": 64,
+      "imagesSkipped": 571,
       "imageSkipReasons": {
-        "verified_cache": 64
+        "verified_cache": 60,
+        "outside_recovery_window": 511
       },
       "cacheRecovery": false,
-      "imageScanned": 0,
+      "imageScanned": 5,
       "lastImageError": null,
       "imageEvidence": [
+        {
+          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4fxvugmwu2p",
+          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreigyl4pil7amvo5ngkqatiga5wp3hfn7pc62zbymhsvqa4kcfpmz4i",
+          "outcome": "code",
+          "cached": false,
+          "processedAt": "2026-12-12T00:29:16.349Z",
+          "text": "DEAD BY: * DAYLIGHT = ye a = COLLECTION y Be so me 8 is Se es so ue Si —- ( e me . » “i M1 a - ae es cook a ce HORE — os i ole 'S SNA CKS AG MV CHAR Be < USE CODE SCOOBY SCOOBY-DOO and all related characters and elements © & ™ Hanna-Barbera (s26) All rights reserved. DEAD BY DAYLIGHT © 2015-2026 and BEHAVIOUR, DEAD BY DAYLIGHT and other related trademarks and logos belong to Behaviour Interactive Inc. All rights reserved.\nDAYLIGHT HY ee Ceneeeemaey a. ee i See ee. oe COLLECTION ‘ rr— 4 2 ULUe 8 oF 2 So oe ee i a — ~~ »p >= |, CY D - 4 _ - ft ff 4 ee ’ oO 2 2 Oe x ne Se | bee ae < - $cooBY ~— ~=—.. ~~ SteoBY's SNACKS 7 ——......... COLLAR TAG SCOOBY-DOO and all related characters and elements © & ™ Hanna-Barbera (s26) All rights reserved. DEAD BY DAYLIGHT © 2015-2026 and BEHAVIOUR, DEAD BY DAYLIGHT and other related trademarks and logos belong to Behaviour Interactive Inc. All rights reserved.",
+          "candidates": [
+            "SCOOBY"
+          ],
+          "reliableCandidates": [],
+          "passes": [
+            {
+              "text": "DEAD BY: * DAYLIGHT = ye a = COLLECTION y Be so me 8 is Se es so ue Si —- ( e me . » “i M1 a - ae es cook a ce HORE — os i ole 'S SNA CKS AG MV CHAR Be < USE CODE SCOOBY SCOOBY-DOO and all related characters and elements © & ™ Hanna-Barbera (s26) All rights reserved. DEAD BY DAYLIGHT © 2015-2026 and BEHAVIOUR, DEAD BY DAYLIGHT and other related trademarks and logos belong to Behaviour Interactive Inc. All rights reserved.",
+              "codeConfidence": {
+                "SCOOBY": 96.596535
+              }
+            },
+            {
+              "text": "DAYLIGHT HY ee Ceneeeemaey a. ee i See ee. oe COLLECTION ‘ rr— 4 2 ULUe 8 oF 2 So oe ee i a — ~~ »p >= |, CY D - 4 _ - ft ff 4 ee ’ oO 2 2 Oe x ne Se | bee ae < - $cooBY ~— ~=—.. ~~ SteoBY's SNACKS 7 ——......... COLLAR TAG SCOOBY-DOO and all related characters and elements © & ™ Hanna-Barbera (s26) All rights reserved. DEAD BY DAYLIGHT © 2015-2026 and BEHAVIOUR, DEAD BY DAYLIGHT and other related trademarks and logos belong to Behaviour Interactive Inc. All rights reserved.",
+              "codeConfidence": {
+                "SCOOBY": null
+              }
+            }
+          ],
+          "decisions": [
+            {
+              "code": "SCOOBY",
+              "decision": "CONFIRMED",
+              "catalogPresent": true,
+              "catalogStatus": "active"
+            }
+          ]
+        },
         {
           "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n3kcrpck7o2a",
           "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreig3il5wxvqcvh72igak2dxfn4rz5dqqgc7ldjdbhlmcc2fci3xnmi",
@@ -70,17 +105,17 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-11T17:59:23.564Z",
-      "lastSuccessAt": "2026-12-11T17:59:23.564Z",
-      "lastCompleteSuccessAt": "2026-12-11T17:59:23.564Z",
+      "lastAttemptAt": "2026-12-12T00:29:16.349Z",
+      "lastSuccessAt": "2026-12-12T00:29:16.349Z",
+      "lastCompleteSuccessAt": "2026-12-12T00:29:16.349Z",
       "lastError": null,
       "usable": true,
       "complete": true,
       "reasons": [],
-      "itemsFetched": 5,
-      "candidatesFound": 73,
+      "itemsFetched": 9,
+      "candidatesFound": 74,
       "pagesChecked": 5,
-      "pagesRefreshed": 0,
+      "pagesRefreshed": 5,
       "wikiPageTransport": "rest",
       "candidateLookupError": null,
       "imageLookupError": null,
@@ -91,19 +126,19 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-11T17:59:23.564Z",
+  "lastAttemptAt": "2026-12-12T00:29:16.349Z",
   "functionalResult": "SUCCESS",
   "sourcesComplete": 2,
   "expirationsApplied": 0,
-  "mode": "fast",
-  "catalogChanged": false,
-  "lastCatalogChange": "2026-12-09T04:59:02.965Z",
+  "mode": "daily",
+  "catalogChanged": true,
+  "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-11T17:59:23.564Z",
-  "lastCompleteSuccessAt": "2026-12-11T17:59:23.564Z",
-  "lastDailyAt": "2026-12-11T00:26:06.705Z",
-  "lastFullAt": "2026-12-11T16:38:12.670Z",
+  "lastSuccessAt": "2026-12-12T00:29:16.349Z",
+  "lastCompleteSuccessAt": "2026-12-12T00:29:16.349Z",
+  "lastDailyAt": "2026-12-12T00:29:16.349Z",
+  "lastFullAt": "2026-12-12T00:29:16.349Z",
   "lastScheduledAt": "2026-12-11T16:38:12.670Z",
   "consecutiveIncomplete": 0,
   "functionalVersion": 2
