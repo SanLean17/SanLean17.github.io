@@ -1,3 +1,4 @@
+import {loadLiveCodes} from './live-codes.mjs';
 import {createGallery} from './gallery.mjs';
 import {enrichCode,compareCodes,reconcileCodeStatuses} from './model.mjs?v=20261125-availability-review';
 import {setupLightbox} from './lightbox.mjs';
@@ -75,7 +76,9 @@ async function showDebug(data){
  $('codes-debug-content').textContent=`AUTOMATIZACIÓN\nResultado funcional: ${health?.functionalResult||'Sin acreditar'}\n${stale?'ACTUALIZACIÓN ATRASADA':'ACTUALIZACIÓN CORRECTA'}\nÚltima ejecución programada: ${health?.lastScheduledAt||'Sin registro disponible'}\nÚltimo análisis completo: ${health?.lastCompleteSuccessAt||'Sin registro disponible'}\nÚltimo análisis con alguna fuente correcta: ${health?.lastSuccessAt||'Sin registro disponible'}\nÚltimo cambio de catálogo: ${data.updatedAt}\nFuentes correctas: ${health?.sourcesHealthy??'—'}\nFuentes con error: ${health?.sourcesFailed??'—'}\nModo: ${health?.mode||'—'}\n${Object.entries(health?.sources||{}).map(([id,v])=>`${id}: ${v.lastError||'correcta'} · consulta ${v.lastAttemptAt} · última correcta ${v.lastSuccessAt||'—'} · elementos ${v.itemsFetched}`).join('\n')}\nPosts del último cambio: ${s.postsAnalyzed??'—'}\nConfirmados: ${s.confirmed??'—'} · En revisión: ${s.review??'—'} · Rechazados: ${s.rejected??'—'}`;
 
 }
+let loadId=0;
 async function load(){
+ const id=++loadId;
  $('codes-retry').hidden=true;$('codes-notice').hidden=true;
  try{let data;try{
   if(production){const ref=await json(`https://api.github.com/repos/SanLean17/SanLean17.github.io/git/ref/heads/main?t=${Date.now()}`);if(!/^[a-f0-9]{40}$/.test(ref.object?.sha||''))throw Error('Revisión de catálogo inválida');revision=ref.object.sha;}
@@ -99,7 +102,9 @@ async function load(){
    $('codes-notice').textContent+=($('codes-notice').textContent?' ':'')+
     'No se pudieron cargar algunos códigos sin imagen que SanLean mostraba anteriormente.';
   }
-  render(data);if(debug)await showDebug(data);}
+  render(data);
+  if(production)void loadLiveCodes(data).then(live=>{if(id===loadId&&live!==data)render(live);}).catch(error=>console.warn('Bluesky en vivo no disponible; se conserva el catálogo',error));
+  if(debug)await showDebug(data);}
  catch{$('codes-notice').hidden=false;$('codes-notice').textContent='No se pudieron cargar los códigos. Intentá nuevamente en unos minutos.';$('codes-retry').hidden=false;}
 }
 setupArchive($('codes-expired'));
