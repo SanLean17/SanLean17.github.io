@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
-  "runId": "49596514492",
-  "event": "workflow_dispatch",
+  "runId": "49657143358",
+  "event": "schedule",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-15T17:00:10.911Z",
-      "lastSuccessAt": "2026-12-15T17:00:10.911Z",
+      "lastAttemptAt": "2026-12-15T21:55:57.996Z",
+      "lastSuccessAt": "2026-12-15T21:55:57.996Z",
       "lastCompleteSuccessAt": "2026-12-15T02:19:52.520Z",
       "lastError": null,
       "usable": true,
       "complete": false,
       "reasons": [
-        "19 imágenes sin procesamiento completo",
+        "11 imágenes sin procesamiento completo",
         "Cobertura OCR pendiente"
       ],
       "itemsFetched": 703,
       "candidatesFound": 23,
-      "postsInspected": 579,
-      "postsNew": 0,
-      "imagesDiscovered": 575,
-      "imagesEligible": 68,
+      "postsInspected": 580,
+      "postsNew": 1,
+      "imagesDiscovered": 583,
+      "imagesEligible": 76,
       "imagesScanned": 16,
       "imagesProcessed": 16,
-      "imagesCached": 33,
+      "imagesCached": 49,
       "imagesOCRSuccess": 16,
       "imagesOCRNoCode": 16,
       "imageScanErrors": 0,
       "imageCodesFound": 0,
-      "imagesPending": 19,
-      "imagesSkipped": 559,
+      "imagesPending": 11,
+      "imagesSkipped": 567,
       "imageSkipReasons": {
-        "verified_cache": 33,
+        "verified_cache": 49,
         "outside_recovery_window": 507,
-        "budget_deferred": 19
+        "budget_deferred": 11
       },
       "cacheRecovery": false,
       "imageScanned": 16,
@@ -109,9 +109,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-15T17:00:10.911Z",
-      "lastSuccessAt": "2026-12-15T17:00:10.911Z",
-      "lastCompleteSuccessAt": "2026-12-15T17:00:10.911Z",
+      "lastAttemptAt": "2026-12-15T21:55:57.996Z",
+      "lastSuccessAt": "2026-12-15T21:55:57.996Z",
+      "lastCompleteSuccessAt": "2026-12-15T21:55:57.996Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -130,7 +130,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-15T17:00:10.911Z",
+  "lastAttemptAt": "2026-12-15T21:55:57.996Z",
   "functionalResult": "DEGRADED",
   "sourcesComplete": 1,
   "expirationsApplied": 0,
@@ -139,11 +139,11 @@
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-15T17:00:10.911Z",
+  "lastSuccessAt": "2026-12-15T21:55:57.996Z",
   "lastCompleteSuccessAt": "2026-12-15T02:19:52.520Z",
   "lastDailyAt": "2026-12-14T05:36:03.516Z",
   "lastFullAt": "2026-12-14T23:22:28.427Z",
-  "lastScheduledAt": "2026-12-15T02:19:52.520Z",
-  "consecutiveIncomplete": 1,
+  "lastScheduledAt": "2026-12-15T21:55:57.996Z",
+  "consecutiveIncomplete": 2,
   "functionalVersion": 2
 }
