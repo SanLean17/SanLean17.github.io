@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "runId": "50135888292",
-  "event": "workflow_dispatch",
+  "runId": "50152510032",
+  "event": "schedule",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-17T19:16:02.148Z",
-      "lastSuccessAt": "2026-12-17T19:16:02.148Z",
-      "lastCompleteSuccessAt": "2026-12-17T19:16:02.148Z",
+      "lastAttemptAt": "2026-12-17T20:40:01.745Z",
+      "lastSuccessAt": "2026-12-17T20:40:01.745Z",
+      "lastCompleteSuccessAt": "2026-12-17T20:40:01.745Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -14,7 +14,7 @@
       "itemsFetched": 200,
       "candidatesFound": 2,
       "postsInspected": 50,
-      "postsNew": 1,
+      "postsNew": 0,
       "imagesDiscovered": 71,
       "imagesEligible": 71,
       "imagesScanned": 0,
@@ -104,9 +104,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-17T19:16:02.148Z",
-      "lastSuccessAt": "2026-12-17T19:16:02.148Z",
-      "lastCompleteSuccessAt": "2026-12-17T19:16:02.148Z",
+      "lastAttemptAt": "2026-12-17T20:40:01.745Z",
+      "lastSuccessAt": "2026-12-17T20:40:01.745Z",
+      "lastCompleteSuccessAt": "2026-12-17T20:40:01.745Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -125,7 +125,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-17T19:16:02.148Z",
+  "lastAttemptAt": "2026-12-17T20:40:01.745Z",
   "functionalResult": "SUCCESS",
   "sourcesComplete": 2,
   "expirationsApplied": 0,
@@ -134,11 +134,11 @@
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-17T19:16:02.148Z",
-  "lastCompleteSuccessAt": "2026-12-17T19:16:02.148Z",
+  "lastSuccessAt": "2026-12-17T20:40:01.745Z",
+  "lastCompleteSuccessAt": "2026-12-17T20:40:01.745Z",
   "lastDailyAt": "2026-12-17T08:39:28.502Z",
   "lastFullAt": "2026-12-17T15:55:07.226Z",
-  "lastScheduledAt": "2026-12-17T15:55:07.226Z",
+  "lastScheduledAt": "2026-12-17T20:40:01.745Z",
   "consecutiveIncomplete": 0,
   "functionalVersion": 2
 }
