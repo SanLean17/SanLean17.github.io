@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "runId": "50658251704",
-  "event": "workflow_dispatch",
+  "runId": "50669489520",
+  "event": "schedule",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-20T17:42:20.172Z",
-      "lastSuccessAt": "2026-12-20T17:42:20.172Z",
-      "lastCompleteSuccessAt": "2026-12-20T17:42:20.172Z",
+      "lastAttemptAt": "2026-12-20T19:26:50.813Z",
+      "lastSuccessAt": "2026-12-20T19:26:50.813Z",
+      "lastCompleteSuccessAt": "2026-12-20T19:26:50.813Z",
       "lastError": null,
       "usable": true,
       "complete": true,
       "reasons": [],
       "itemsFetched": 200,
       "candidatesFound": 2,
-      "postsInspected": 43,
+      "postsInspected": 42,
       "postsNew": 0,
       "imagesDiscovered": 66,
       "imagesEligible": 66,
@@ -104,9 +104,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-20T17:42:20.172Z",
-      "lastSuccessAt": "2026-12-20T17:42:20.172Z",
-      "lastCompleteSuccessAt": "2026-12-20T17:42:20.172Z",
+      "lastAttemptAt": "2026-12-20T19:26:50.813Z",
+      "lastSuccessAt": "2026-12-20T19:26:50.813Z",
+      "lastCompleteSuccessAt": "2026-12-20T19:26:50.813Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -125,7 +125,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-20T17:42:20.172Z",
+  "lastAttemptAt": "2026-12-20T19:26:50.813Z",
   "functionalResult": "SUCCESS",
   "sourcesComplete": 2,
   "expirationsApplied": 0,
@@ -134,11 +134,11 @@
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-20T17:42:20.172Z",
-  "lastCompleteSuccessAt": "2026-12-20T17:42:20.172Z",
+  "lastSuccessAt": "2026-12-20T19:26:50.813Z",
+  "lastCompleteSuccessAt": "2026-12-20T19:26:50.813Z",
   "lastDailyAt": "2026-12-20T15:21:31.603Z",
   "lastFullAt": "2026-12-20T15:21:31.603Z",
-  "lastScheduledAt": "2026-12-20T15:21:31.603Z",
+  "lastScheduledAt": "2026-12-20T19:26:50.813Z",
   "consecutiveIncomplete": 0,
   "functionalVersion": 2
 }
