@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "runId": "51272443833",
+  "runId": "51360775792",
   "event": "workflow_dispatch",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-23T07:06:46.659Z",
-      "lastSuccessAt": "2026-12-23T07:06:46.659Z",
-      "lastCompleteSuccessAt": "2026-12-23T07:06:46.659Z",
+      "lastAttemptAt": "2026-12-23T14:50:36.929Z",
+      "lastSuccessAt": "2026-12-23T14:50:36.929Z",
+      "lastCompleteSuccessAt": "2026-12-23T14:50:36.929Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -17,21 +17,21 @@
       "postsNew": 0,
       "imagesDiscovered": 233,
       "imagesEligible": 71,
-      "imagesScanned": 14,
-      "imagesProcessed": 14,
-      "imagesCached": 57,
-      "imagesOCRSuccess": 14,
-      "imagesOCRNoCode": 14,
+      "imagesScanned": 4,
+      "imagesProcessed": 4,
+      "imagesCached": 67,
+      "imagesOCRSuccess": 4,
+      "imagesOCRNoCode": 4,
       "imageScanErrors": 0,
       "imageCodesFound": 0,
       "imagesPending": 0,
-      "imagesSkipped": 219,
+      "imagesSkipped": 229,
       "imageSkipReasons": {
-        "verified_cache": 57,
+        "verified_cache": 67,
         "outside_recovery_window": 162
       },
       "cacheRecovery": false,
-      "imageScanned": 14,
+      "imageScanned": 4,
       "lastImageError": null,
       "imageEvidence": [
         {
@@ -105,9 +105,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-23T07:06:46.659Z",
-      "lastSuccessAt": "2026-12-23T07:06:46.659Z",
-      "lastCompleteSuccessAt": "2026-12-23T07:06:46.659Z",
+      "lastAttemptAt": "2026-12-23T14:50:36.929Z",
+      "lastSuccessAt": "2026-12-23T14:50:36.929Z",
+      "lastCompleteSuccessAt": "2026-12-23T14:50:36.929Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -126,7 +126,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-23T07:06:46.659Z",
+  "lastAttemptAt": "2026-12-23T14:50:36.929Z",
   "functionalResult": "SUCCESS",
   "sourcesComplete": 2,
   "expirationsApplied": 0,
@@ -135,10 +135,10 @@
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-23T07:06:46.659Z",
-  "lastCompleteSuccessAt": "2026-12-23T07:06:46.659Z",
+  "lastSuccessAt": "2026-12-23T14:50:36.929Z",
+  "lastCompleteSuccessAt": "2026-12-23T14:50:36.929Z",
   "lastDailyAt": "2026-12-22T20:31:18.375Z",
-  "lastFullAt": "2026-12-23T07:06:46.659Z",
+  "lastFullAt": "2026-12-23T14:50:36.929Z",
   "lastScheduledAt": "2026-12-23T00:35:25.027Z",
   "consecutiveIncomplete": 0,
   "functionalVersion": 2
