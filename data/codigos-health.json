@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "runId": "51978527027",
-  "event": "schedule",
+  "runId": "51994224601",
+  "event": "workflow_dispatch",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-26T16:54:49.105Z",
-      "lastSuccessAt": "2026-12-26T16:54:49.105Z",
-      "lastCompleteSuccessAt": "2026-12-26T16:54:49.105Z",
+      "lastAttemptAt": "2026-12-26T19:04:41.454Z",
+      "lastSuccessAt": "2026-12-26T19:04:41.454Z",
+      "lastCompleteSuccessAt": "2026-12-26T19:04:41.454Z",
       "lastError": null,
       "usable": true,
       "complete": true,
       "reasons": [],
       "itemsFetched": 200,
       "candidatesFound": 2,
-      "postsInspected": 33,
+      "postsInspected": 32,
       "postsNew": 0,
       "imagesDiscovered": 56,
       "imagesEligible": 56,
@@ -104,9 +104,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-26T16:54:49.105Z",
-      "lastSuccessAt": "2026-12-26T16:54:49.105Z",
-      "lastCompleteSuccessAt": "2026-12-26T16:54:49.105Z",
+      "lastAttemptAt": "2026-12-26T19:04:41.454Z",
+      "lastSuccessAt": "2026-12-26T19:04:41.454Z",
+      "lastCompleteSuccessAt": "2026-12-26T19:04:41.454Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -125,7 +125,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-26T16:54:49.105Z",
+  "lastAttemptAt": "2026-12-26T19:04:41.454Z",
   "functionalResult": "SUCCESS",
   "sourcesComplete": 2,
   "expirationsApplied": 0,
@@ -134,8 +134,8 @@
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-26T16:54:49.105Z",
-  "lastCompleteSuccessAt": "2026-12-26T16:54:49.105Z",
+  "lastSuccessAt": "2026-12-26T19:04:41.454Z",
+  "lastCompleteSuccessAt": "2026-12-26T19:04:41.454Z",
   "lastDailyAt": "2026-12-26T01:04:42.395Z",
   "lastFullAt": "2026-12-26T14:25:41.664Z",
   "lastScheduledAt": "2026-12-26T16:54:49.105Z",
