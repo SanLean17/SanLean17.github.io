@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "runId": "52019993153",
-  "event": "workflow_dispatch",
+  "runId": "52034735329",
+  "event": "schedule",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-26T22:44:46.849Z",
-      "lastSuccessAt": "2026-12-26T22:44:46.849Z",
-      "lastCompleteSuccessAt": "2026-12-26T22:44:46.849Z",
+      "lastAttemptAt": "2026-12-27T00:57:33.661Z",
+      "lastSuccessAt": "2026-12-27T00:57:33.661Z",
+      "lastCompleteSuccessAt": "2026-12-27T00:57:33.661Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -104,9 +104,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-26T22:44:46.849Z",
-      "lastSuccessAt": "2026-12-26T22:44:46.849Z",
-      "lastCompleteSuccessAt": "2026-12-26T22:44:46.849Z",
+      "lastAttemptAt": "2026-12-27T00:57:33.661Z",
+      "lastSuccessAt": "2026-12-27T00:57:33.661Z",
+      "lastCompleteSuccessAt": "2026-12-27T00:57:33.661Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -125,7 +125,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-26T22:44:46.849Z",
+  "lastAttemptAt": "2026-12-27T00:57:33.661Z",
   "functionalResult": "SUCCESS",
   "sourcesComplete": 2,
   "expirationsApplied": 0,
@@ -134,11 +134,11 @@
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-26T22:44:46.849Z",
-  "lastCompleteSuccessAt": "2026-12-26T22:44:46.849Z",
+  "lastSuccessAt": "2026-12-27T00:57:33.661Z",
+  "lastCompleteSuccessAt": "2026-12-27T00:57:33.661Z",
   "lastDailyAt": "2026-12-26T01:04:42.395Z",
   "lastFullAt": "2026-12-26T21:00:08.197Z",
-  "lastScheduledAt": "2026-12-26T21:00:08.197Z",
+  "lastScheduledAt": "2026-12-27T00:57:33.661Z",
   "consecutiveIncomplete": 0,
   "functionalVersion": 2
 }
