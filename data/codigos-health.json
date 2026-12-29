@@ -1,20 +1,16 @@
 {
   "schemaVersion": 1,
-  "runId": "52496002353",
-  "event": "workflow_dispatch",
+  "runId": "52524652498",
+  "event": "schedule",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-29T09:59:39.795Z",
-      "lastSuccessAt": "2026-12-29T09:59:39.795Z",
-      "lastCompleteSuccessAt": "2026-12-29T03:48:12.061Z",
+      "lastAttemptAt": "2026-12-29T12:52:54.212Z",
+      "lastSuccessAt": "2026-12-29T12:52:54.212Z",
+      "lastCompleteSuccessAt": "2026-12-29T12:52:54.212Z",
       "lastError": null,
       "usable": true,
-      "complete": false,
-      "reasons": [
-        "OCR no disponible en el runner",
-        "13 imágenes sin procesamiento completo",
-        "Cobertura OCR pendiente"
-      ],
+      "complete": true,
+      "reasons": [],
       "itemsFetched": 703,
       "candidatesFound": 23,
       "postsInspected": 555,
@@ -22,21 +18,21 @@
       "imagesDiscovered": 565,
       "imagesEligible": 52,
       "imagesScanned": 13,
-      "imagesProcessed": 0,
+      "imagesProcessed": 13,
       "imagesCached": 39,
-      "imagesOCRSuccess": 0,
-      "imagesOCRNoCode": 0,
-      "imageScanErrors": 13,
+      "imagesOCRSuccess": 13,
+      "imagesOCRNoCode": 13,
+      "imageScanErrors": 0,
       "imageCodesFound": 0,
-      "imagesPending": 13,
+      "imagesPending": 0,
       "imagesSkipped": 552,
       "imageSkipReasons": {
         "verified_cache": 39,
         "outside_recovery_window": 513
       },
       "cacheRecovery": false,
-      "lastImageError": "spawnSync tesseract ENOENT",
       "imageScanned": 13,
+      "lastImageError": null,
       "imageEvidence": [
         {
           "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4fxvugmwu2p",
@@ -105,83 +101,13 @@
               "catalogStatus": "active"
             }
           ]
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4njd2vete2e",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreihl6dnd66qj5qoqvzkxkrczk4y542kgepaef33uzldkzj7uxb2dv4",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4njd2vete2e",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreih3eenjrzxvifrvqpxz7wucghpgo2wfpljlke73ha2btquoeugjgm",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4ncmb7ao32n",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreieky6m6nshrxz67nufc5fn4zt2die7a2sz2q6a2q34smh4mxyqfdq",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4ncmb7ao32n",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreicn3fkt4pqoswv4rli6tinjxd34jikqgbkvmegrpux7ejwnf7p5si",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n4ncmb7ao32n",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreidyrfkhhr6ybk4nbkv5tgvtqc242c7tvq2s4yvo5d46r7xdikflli",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n44a3vm4j22p",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreigxcapujy6kv7hlrneg4kiox3f522xfwmmxxhoeyvmxe4ntqwc4ji",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n44a3vm4j22p",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreibl72hd5etg2wjstuvnkwukw7ell3sve7qhaer64sewl6imdojmma",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n44a3vm4j22p",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreigxam7z5jh372ras26kdcwhuchqay6r6ydmre66zqycn3rsnlqoxe",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n44a3vm4j22p",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreibvdrjqii75l6yzim7gj3xjqh72ataqavnkkg66crjer6lihmddzi",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
-        },
-        {
-          "postUrl": "https://bsky.app/profile/deadbydaylight.com/post/3n44a3vm4j22p",
-          "imageUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rrbpnmgc4i2nn6naohkdsbhj/bafkreie75y5ez5enhsix7niroqpo2i24547ppl4jwbgc4xbnhb7ieg5jiu",
-          "outcome": "error",
-          "error": "spawnSync tesseract ENOENT",
-          "decisions": []
         }
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-29T09:59:39.795Z",
-      "lastSuccessAt": "2026-12-29T09:59:39.795Z",
-      "lastCompleteSuccessAt": "2026-12-29T09:59:39.795Z",
+      "lastAttemptAt": "2026-12-29T12:52:54.212Z",
+      "lastSuccessAt": "2026-12-29T12:52:54.212Z",
+      "lastCompleteSuccessAt": "2026-12-29T12:52:54.212Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -200,20 +126,20 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-29T09:59:39.795Z",
-  "functionalResult": "DEGRADED",
-  "sourcesComplete": 1,
+  "lastAttemptAt": "2026-12-29T12:52:54.212Z",
+  "functionalResult": "SUCCESS",
+  "sourcesComplete": 2,
   "expirationsApplied": 0,
   "mode": "daily",
   "catalogChanged": false,
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-29T09:59:39.795Z",
-  "lastCompleteSuccessAt": "2026-12-29T03:48:12.061Z",
-  "lastDailyAt": "2026-12-28T07:58:41.536Z",
-  "lastFullAt": "2026-12-29T02:19:33.452Z",
-  "lastScheduledAt": "2026-12-29T03:48:12.061Z",
-  "consecutiveIncomplete": 1,
+  "lastSuccessAt": "2026-12-29T12:52:54.212Z",
+  "lastCompleteSuccessAt": "2026-12-29T12:52:54.212Z",
+  "lastDailyAt": "2026-12-29T12:52:54.212Z",
+  "lastFullAt": "2026-12-29T12:52:54.212Z",
+  "lastScheduledAt": "2026-12-29T12:52:54.212Z",
+  "consecutiveIncomplete": 0,
   "functionalVersion": 2
 }
