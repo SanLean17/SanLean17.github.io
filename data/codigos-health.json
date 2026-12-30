@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "runId": "52823000609",
-  "event": "workflow_dispatch",
+  "runId": "52865245048",
+  "event": "schedule",
   "sources": {
     "bluesky": {
-      "lastAttemptAt": "2026-12-30T19:26:02.405Z",
-      "lastSuccessAt": "2026-12-30T19:26:02.405Z",
-      "lastCompleteSuccessAt": "2026-12-30T19:26:02.405Z",
+      "lastAttemptAt": "2026-12-30T23:50:25.772Z",
+      "lastSuccessAt": "2026-12-30T23:50:25.772Z",
+      "lastCompleteSuccessAt": "2026-12-30T23:50:25.772Z",
       "lastError": null,
       "usable": true,
       "complete": true,
       "reasons": [],
       "itemsFetched": 200,
       "candidatesFound": 1,
-      "postsInspected": 28,
+      "postsInspected": 27,
       "postsNew": 0,
-      "imagesDiscovered": 51,
-      "imagesEligible": 51,
+      "imagesDiscovered": 50,
+      "imagesEligible": 50,
       "imagesScanned": 0,
       "imagesProcessed": 0,
-      "imagesCached": 51,
+      "imagesCached": 50,
       "imagesOCRSuccess": 0,
       "imagesOCRNoCode": 0,
       "imageScanErrors": 0,
       "imageCodesFound": 0,
       "imagesPending": 0,
-      "imagesSkipped": 51,
+      "imagesSkipped": 50,
       "imageSkipReasons": {
-        "verified_cache": 51
+        "verified_cache": 50
       },
       "cacheRecovery": false,
       "imageScanned": 0,
@@ -70,9 +70,9 @@
       ]
     },
     "wiki": {
-      "lastAttemptAt": "2026-12-30T19:26:02.405Z",
-      "lastSuccessAt": "2026-12-30T19:26:02.405Z",
-      "lastCompleteSuccessAt": "2026-12-30T19:26:02.405Z",
+      "lastAttemptAt": "2026-12-30T23:50:25.772Z",
+      "lastSuccessAt": "2026-12-30T23:50:25.772Z",
+      "lastCompleteSuccessAt": "2026-12-30T23:50:25.772Z",
       "lastError": null,
       "usable": true,
       "complete": true,
@@ -91,7 +91,7 @@
       "imageEvidence": []
     }
   },
-  "lastAttemptAt": "2026-12-30T19:26:02.405Z",
+  "lastAttemptAt": "2026-12-30T23:50:25.772Z",
   "functionalResult": "SUCCESS",
   "sourcesComplete": 2,
   "expirationsApplied": 0,
@@ -100,11 +100,11 @@
   "lastCatalogChange": "2026-12-12T00:29:16.349Z",
   "sourcesHealthy": 2,
   "sourcesFailed": 0,
-  "lastSuccessAt": "2026-12-30T19:26:02.405Z",
-  "lastCompleteSuccessAt": "2026-12-30T19:26:02.405Z",
+  "lastSuccessAt": "2026-12-30T23:50:25.772Z",
+  "lastCompleteSuccessAt": "2026-12-30T23:50:25.772Z",
   "lastDailyAt": "2026-12-30T17:50:44.933Z",
   "lastFullAt": "2026-12-30T17:50:44.933Z",
-  "lastScheduledAt": "2026-12-30T17:50:44.933Z",
+  "lastScheduledAt": "2026-12-30T23:50:25.772Z",
   "consecutiveIncomplete": 0,
   "functionalVersion": 2
 }
