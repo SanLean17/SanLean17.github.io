@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T06:57:18.907Z",
+  "updatedAt": "2027-01-01T02:56:46.864Z",
   "stats": {
-    "postsAnalyzed": 194,
-    "candidates": 13,
-    "confirmed": 10,
-    "review": 2,
-    "rejected": 182,
-    "imagesFound": 10
+    "postsAnalyzed": 24,
+    "candidates": 1,
+    "confirmed": 1,
+    "review": 0,
+    "rejected": 23,
+    "imagesFound": 1
   },
   "codes": [
     {
@@ -121,7 +121,7 @@
       "code": "SANTACLOWNBNR",
       "publishedAt": null,
       "detectedAt": "2026-12-09T04:59:02.965Z",
-      "status": "active",
+      "status": "expired",
       "official": true,
       "confidence": "CONFIRMED",
       "sources": [
@@ -171,7 +171,7 @@
       "code": "HARTSHORNE",
       "reward": "Bunny Ride Charm",
       "publishedAt": "2026-11-30T18:00:27.831Z",
-      "status": "active",
+      "status": "expired",
       "official": true,
       "confidence": "CONFIRMED",
       "detectedAt": "2026-11-30T18:55:57.698Z",
